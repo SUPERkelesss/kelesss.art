@@ -1,5 +1,15 @@
 site/
+public/
 .cache
 CLAUDE.md
 .claude
 archive/
+
+# Python bytecode / virtualenvs
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Local scratch workspace: card-wall generators, previews, downloaded thumbnails
+work/
