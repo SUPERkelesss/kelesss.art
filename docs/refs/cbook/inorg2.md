@@ -1,4 +1,4 @@
-# 无机化学书籍-拓展💥
+# 无机化学书籍-拓展 :material-lightning-bolt:
 
 ### Advance Inorganic Chemistry-高等无机化学（Cotton）
 

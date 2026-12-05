@@ -15,10 +15,10 @@
 {{ BEGIN_TOC }}
 - 化学相关书籍:
   - 物理化学: cbook/phys
-  - 无机化学-热门🔥: cbook/inorg
-  - 无机化学-拓展💥: cbook/inorg2
-  - 有机化学-热门🔥: cbook/org
-  - 有机化学-拓展💥: cbook/org2
+  - 无机化学-热门: cbook/inorg
+  - 无机化学-拓展: cbook/inorg2
+  - 有机化学-热门: cbook/org
+  - 有机化学-拓展: cbook/org2
   - 分析化学: cbook/anal
   - 高分子物理和化学: cbook/polymer
   - 理论与计算化学: cbook/quant

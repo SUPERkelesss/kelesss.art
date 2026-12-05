@@ -1,0 +1,118 @@
+/* =================================================== */
+/* 顶部标签 / 移动端抽屉的白色线条图标                        */
+/* material 的 nav 标题不支持 icon 短代码，这里用 mask 贴图标   */
+/* 顺序必须与 mkdocs.yml 的 nav 一级条目一致（改了 nav 记得回来改） */
+/* =================================================== */
+
+.md-tabs__link::before{
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: .42em;
+  vertical-align: -.16em;
+  background-color: currentColor;
+  opacity: .92;
+  -webkit-mask-image: var(--nav-icon);
+  mask-image: var(--nav-icon);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+/* 标签 1: Home */
+.md-tabs__item:nth-child(1) .md-tabs__link {
+  --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTkgMTNoNnY2aDN2LTlsLTYtNC41TDYgMTB2OWgzem0tNSA4VjlsOC02IDggNnYxMnoiLz48L3N2Zz4=");
+}
+/* 标签 2: 化学 */
+.md-tabs__item:nth-child(2) .md-tabs__link {
+  --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTUgMTlhMSAxIDAgMCAwIDEgMWgxMmExIDEgMCAwIDAgMS0xYzAtLjIxLS4wNy0uNDEtLjE4LS41N0wxMyA4LjM1VjRoLTJ2NC4zNUw1LjE4IDE4LjQzYy0uMTEuMTYtLjE4LjM2LS4xOC41N20xIDNhMyAzIDAgMCAxLTMtM2MwLS42LjE4LTEuMTYuNS0xLjYzTDkgNy44MVY2YTEgMSAwIDAgMS0xLTFWNGEyIDIgMCAwIDEgMi0yaDRhMiAyIDAgMCAxIDIgMnYxYTEgMSAwIDAgMS0xIDF2MS44MWw1LjUgOS41NmMuMzIuNDcuNSAxLjAzLjUgMS42M2EzIDMgMCAwIDEtMyAzem03LTYgMS4zNC0xLjM0TDE2LjI3IDE4SDcuNzNsMi42Ni00LjYxem0tLjUtNGEuNS41IDAgMCAxIC41LjUuNS41IDAgMCAxLS41LjUuNS41IDAgMCAxLS41LS41LjUuNSAwIDAgMSAuNS0uNSIvPjwvc3ZnPg==");
+}
+/* 标签 3: 数理 */
+.md-tabs__item:nth-child(3) .md-tabs__link {
+  --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyLjQyIDUuMjljLTEuMS0uMS0yLjA3LjcxLTIuMTcgMS44MkwxMCAxMGgyLjgydjJoLTNsLS40NCA1LjA3QTQuMDAxIDQuMDAxIDAgMCAxIDIgMTguODNsMS41LTEuNWMuMzMgMS4wNSAxLjQ2IDEuNjQgMi41IDEuMy43OC0uMjQgMS4zMy0uOTMgMS40LTEuNzRMNy44MiAxMmgtM3YtMkg4bC4yNy0zLjA3YTQuMDEgNC4wMSAwIDAgMSA0LjMzLTMuNjVjMS4yNi4xMSAyLjQuODEgMy4wNiAxLjg5bC0xLjUgMS41Yy0uMjUtLjc3LS45My0xLjMxLTEuNzQtMS4zOE0yMiAxMy42NWwtMS40MS0xLjQxLTIuODMgMi44My0yLjgzLTIuODMtMS40MyAxLjQxIDIuODUgMi44NS0yLjg1IDIuODEgMS40MyAxLjQxIDIuODMtMi44MyAyLjgzIDIuODNMMjIgMTkuMzFsLTIuODMtMi44MXoiLz48L3N2Zz4=");
+}
+/* 标签 4: 计算机 */
+.md-tabs__item:nth-child(4) .md-tabs__link {
+  --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgNmgxNnYxMEg0bTE2IDJhMiAyIDAgMCAwIDItMlY2YTIgMiAwIDAgMC0yLTJINGMtMS4xMSAwLTIgLjg5LTIgMnYxMGEyIDIgMCAwIDAgMiAySDB2MmgyNHYtMnoiLz48L3N2Zz4=");
+}
+/* 标签 5: 研究&项目 */
+.md-tabs__item:nth-child(5) .md-tabs__link {
+  --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJhNyA3IDAgMCAxIDcgN2MwIDIuMzgtMS4xOSA0LjQ3LTMgNS43NFYxN2ExIDEgMCAwIDEtMSAxSDlhMSAxIDAgMCAxLTEtMXYtMi4yNkM2LjE5IDEzLjQ3IDUgMTEuMzggNSA5YTcgNyAwIDAgMSA3LTdNOSAyMXYtMWg2djFhMSAxIDAgMCAxLTEgMWgtNGExIDEgMCAwIDEtMS0xbTMtMTdhNSA1IDAgMCAwLTUgNWMwIDIuMDUgMS4yMyAzLjgxIDMgNC41OFYxNmg0di0yLjQyYzEuNzctLjc3IDMtMi41MyAzLTQuNThhNSA1IDAgMCAwLTUtNSIvPjwvc3ZnPg==");
+}
+/* 标签 6: 杂货铺 */
+.md-tabs__item:nth-child(6) .md-tabs__link {
+  --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTIgMjF2LTJoMTh2MnpNMjAgOFY1aC0ydjN6bTAtNWEyIDIgMCAwIDEgMiAydjNhMiAyIDAgMCAxLTIgMmgtMnYzYTQgNCAwIDAgMS00IDRIOGE0IDQgMCAwIDEtNC00VjN6bS00IDJINnY4YTIgMiAwIDAgMCAyIDJoNmEyIDIgMCAwIDAgMi0yeiIvPjwvc3ZnPg==");
+}
+/* 标签 7: 资料 */
+.md-tabs__item:nth-child(7) .md-tabs__link {
+  --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0ibTE5IDEtNSA1djExbDUtNC41em0yIDR2MTMuNWMtMS4xLS4zNS0yLjMtLjUtMy41LS41LTEuNyAwLTQuMTUuNjUtNS41IDEuNVY2Yy0xLjQ1LTEuMS0zLjU1LTEuNS01LjUtMS41UzIuNDUgNC45IDEgNnYxNC42NWMwIC4yNS4yNS41LjUuNS4xIDAgLjE1LS4wNS4yNS0uMDVDMy4xIDIwLjQ1IDUuMDUgMjAgNi41IDIwYzEuOTUgMCA0LjA1LjQgNS41IDEuNSAxLjM1LS44NSAzLjgtMS41IDUuNS0xLjUgMS42NSAwIDMuMzUuMyA0Ljc1IDEuMDUuMS4wNS4xNS4wNS4yNS4wNS4yNSAwIC41LS4yNS41LS41VjZjLS42LS40NS0xLjI1LS43NS0yLTFNMTAgMTguNDFDOC43NSAxOC4wOSA3LjUgMTggNi41IDE4Yy0xLjA2IDAtMi4zMi4xOS0zLjUuNVY3LjEzYy45MS0uNCAyLjE0LS42MyAzLjUtLjYzczIuNTkuMjMgMy41LjYzeiIvPjwvc3ZnPg==");
+}
+/* 标签 8: 日记 */
+.md-tabs__item:nth-child(8) .md-tabs__link {
+  --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTE3IDR2NmwtMi0yLTIgMlY0SDl2MTZoMTBWNHpNMyA3VjVoMlY0YTIgMiAwIDAgMSAyLTJoMTJjMS4wNSAwIDIgLjk1IDIgMnYxNmMwIDEuMDUtLjk1IDItMiAySDdjLTEuMDUgMC0yLS45NS0yLTJ2LTFIM3YtMmgydi00SDN2LTJoMlY3em0yLTJ2MmgyVjV6bTAgMTRoMnYtMkg1em0wLTZoMnYtMkg1eiIvPjwvc3ZnPg==");
+}
+/* 移动端抽屉：一级条目（有的直接是 <a>，有的包在 .md-nav__container 里） */
+@media screen and (max-width: 76.234375em) {
+  .md-nav--primary > .md-nav__list > .md-nav__item > a.md-nav__link::before,
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container > a.md-nav__link::before{
+    content: "";
+    display: inline-block;
+    width: 1.05em;
+    height: 1.05em;
+    margin-right: .42em;
+    vertical-align: -.16em;
+    background-color: currentColor;
+    opacity: .92;
+    -webkit-mask-image: var(--nav-icon);
+    mask-image: var(--nav-icon);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+  /* 1. Home */
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(1) > a.md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(1) > .md-nav__container > a.md-nav__link {
+    --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTkgMTNoNnY2aDN2LTlsLTYtNC41TDYgMTB2OWgzem0tNSA4VjlsOC02IDggNnYxMnoiLz48L3N2Zz4=");
+  }
+  /* 2. 化学 */
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(2) > a.md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(2) > .md-nav__container > a.md-nav__link {
+    --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTUgMTlhMSAxIDAgMCAwIDEgMWgxMmExIDEgMCAwIDAgMS0xYzAtLjIxLS4wNy0uNDEtLjE4LS41N0wxMyA4LjM1VjRoLTJ2NC4zNUw1LjE4IDE4LjQzYy0uMTEuMTYtLjE4LjM2LS4xOC41N20xIDNhMyAzIDAgMCAxLTMtM2MwLS42LjE4LTEuMTYuNS0xLjYzTDkgNy44MVY2YTEgMSAwIDAgMS0xLTFWNGEyIDIgMCAwIDEgMi0yaDRhMiAyIDAgMCAxIDIgMnYxYTEgMSAwIDAgMS0xIDF2MS44MWw1LjUgOS41NmMuMzIuNDcuNSAxLjAzLjUgMS42M2EzIDMgMCAwIDEtMyAzem03LTYgMS4zNC0xLjM0TDE2LjI3IDE4SDcuNzNsMi42Ni00LjYxem0tLjUtNGEuNS41IDAgMCAxIC41LjUuNS41IDAgMCAxLS41LjUuNS41IDAgMCAxLS41LS41LjUuNSAwIDAgMSAuNS0uNSIvPjwvc3ZnPg==");
+  }
+  /* 3. 数理 */
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(3) > a.md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(3) > .md-nav__container > a.md-nav__link {
+    --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyLjQyIDUuMjljLTEuMS0uMS0yLjA3LjcxLTIuMTcgMS44MkwxMCAxMGgyLjgydjJoLTNsLS40NCA1LjA3QTQuMDAxIDQuMDAxIDAgMCAxIDIgMTguODNsMS41LTEuNWMuMzMgMS4wNSAxLjQ2IDEuNjQgMi41IDEuMy43OC0uMjQgMS4zMy0uOTMgMS40LTEuNzRMNy44MiAxMmgtM3YtMkg4bC4yNy0zLjA3YTQuMDEgNC4wMSAwIDAgMSA0LjMzLTMuNjVjMS4yNi4xMSAyLjQuODEgMy4wNiAxLjg5bC0xLjUgMS41Yy0uMjUtLjc3LS45My0xLjMxLTEuNzQtMS4zOE0yMiAxMy42NWwtMS40MS0xLjQxLTIuODMgMi44My0yLjgzLTIuODMtMS40MyAxLjQxIDIuODUgMi44NS0yLjg1IDIuODEgMS40MyAxLjQxIDIuODMtMi44MyAyLjgzIDIuODNMMjIgMTkuMzFsLTIuODMtMi44MXoiLz48L3N2Zz4=");
+  }
+  /* 4. 计算机 */
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(4) > a.md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(4) > .md-nav__container > a.md-nav__link {
+    --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgNmgxNnYxMEg0bTE2IDJhMiAyIDAgMCAwIDItMlY2YTIgMiAwIDAgMC0yLTJINGMtMS4xMSAwLTIgLjg5LTIgMnYxMGEyIDIgMCAwIDAgMiAySDB2MmgyNHYtMnoiLz48L3N2Zz4=");
+  }
+  /* 5. 研究&项目 */
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(5) > a.md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(5) > .md-nav__container > a.md-nav__link {
+    --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJhNyA3IDAgMCAxIDcgN2MwIDIuMzgtMS4xOSA0LjQ3LTMgNS43NFYxN2ExIDEgMCAwIDEtMSAxSDlhMSAxIDAgMCAxLTEtMXYtMi4yNkM2LjE5IDEzLjQ3IDUgMTEuMzggNSA5YTcgNyAwIDAgMSA3LTdNOSAyMXYtMWg2djFhMSAxIDAgMCAxLTEgMWgtNGExIDEgMCAwIDEtMS0xbTMtMTdhNSA1IDAgMCAwLTUgNWMwIDIuMDUgMS4yMyAzLjgxIDMgNC41OFYxNmg0di0yLjQyYzEuNzctLjc3IDMtMi41MyAzLTQuNThhNSA1IDAgMCAwLTUtNSIvPjwvc3ZnPg==");
+  }
+  /* 6. 杂货铺 */
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(6) > a.md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(6) > .md-nav__container > a.md-nav__link {
+    --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTIgMjF2LTJoMTh2MnpNMjAgOFY1aC0ydjN6bTAtNWEyIDIgMCAwIDEgMiAydjNhMiAyIDAgMCAxLTIgMmgtMnYzYTQgNCAwIDAgMS00IDRIOGE0IDQgMCAwIDEtNC00VjN6bS00IDJINnY4YTIgMiAwIDAgMCAyIDJoNmEyIDIgMCAwIDAgMi0yeiIvPjwvc3ZnPg==");
+  }
+  /* 7. 资料 */
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(7) > a.md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(7) > .md-nav__container > a.md-nav__link {
+    --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0ibTE5IDEtNSA1djExbDUtNC41em0yIDR2MTMuNWMtMS4xLS4zNS0yLjMtLjUtMy41LS41LTEuNyAwLTQuMTUuNjUtNS41IDEuNVY2Yy0xLjQ1LTEuMS0zLjU1LTEuNS01LjUtMS41UzIuNDUgNC45IDEgNnYxNC42NWMwIC4yNS4yNS41LjUuNS4xIDAgLjE1LS4wNS4yNS0uMDVDMy4xIDIwLjQ1IDUuMDUgMjAgNi41IDIwYzEuOTUgMCA0LjA1LjQgNS41IDEuNSAxLjM1LS44NSAzLjgtMS41IDUuNS0xLjUgMS42NSAwIDMuMzUuMyA0Ljc1IDEuMDUuMS4wNS4xNS4wNS4yNS4wNS4yNSAwIC41LS4yNS41LS41VjZjLS42LS40NS0xLjI1LS43NS0yLTFNMTAgMTguNDFDOC43NSAxOC4wOSA3LjUgMTggNi41IDE4Yy0xLjA2IDAtMi4zMi4xOS0zLjUuNVY3LjEzYy45MS0uNCAyLjE0LS42MyAzLjUtLjYzczIuNTkuMjMgMy41LjYzeiIvPjwvc3ZnPg==");
+  }
+  /* 8. 日记 */
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(8) > a.md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(8) > .md-nav__container > a.md-nav__link {
+    --nav-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTE3IDR2NmwtMi0yLTIgMlY0SDl2MTZoMTBWNHpNMyA3VjVoMlY0YTIgMiAwIDAgMSAyLTJoMTJjMS4wNSAwIDIgLjk1IDIgMnYxNmMwIDEuMDUtLjk1IDItMiAySDdjLTEuMDUgMC0yLS45NS0yLTJ2LTFIM3YtMmgydi00SDN2LTJoMlY3em0yLTJ2MmgyVjV6bTAgMTRoMnYtMkg1em0wLTZoMnYtMkg1eiIvPjwvc3ZnPg==");
+  }
+}
