@@ -7,7 +7,7 @@ ldconfig
 python3 -m venv venv
 source venv/bin/activate
 
-pip install mkdocs-materialx[imaging]
+pip install -r requirements.txt
 npm install pngquant
 
 python3 -m mkdocs build -d public
