@@ -1,0 +1,140 @@
+/* =================================================== */
+/* Homepage（欢迎页）：卡片 + 左下角问候 + 三入口           */
+/* 卡片本身的样式在 home-hero.css                        */
+/* 注意：正文在 .md-typeset 里，规则需要两段选择器才压得过主题 */
+/* =================================================== */
+
+/* 首页不放创建/更新时间那一行 */
+.md-content__inner:has(> .home) > .document-dates-plugin-wrapper {
+  display: none;
+}
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 560px);
+  align-items: end;
+  gap: 2rem 3.2rem;
+  min-height: calc(100vh - 15rem);
+  padding: .5rem 0 1rem;
+}
+
+.home .home__text {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  padding-bottom: .4rem;
+  max-width: 36rem;
+}
+
+.home .home__eyebrow {
+  margin: 0 0 .2rem;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+/* 眉标两截配色：品牌紫 / 聖教金 */
+.home .home__eyebrow-brand {
+  color: #9966cc;
+}
+
+.home .home__eyebrow-gold {
+  color: #daa520;
+}
+
+.home .home__greeting {
+  margin: 0;
+  font-size: clamp(1.05rem, .55vw + .9rem, 1.35rem);
+  font-weight: 600;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.home .home__prompt {
+  margin: .6rem 0 0;
+  color: var(--md-default-fg-color--light);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.home .home__links {
+  margin: .2rem 0 0;
+}
+
+/* md_in_html 包了一层 <p>，真正的横排放在它上面 */
+.home .home__links p {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .5rem;
+  font-size: .92rem;
+  line-height: 1.9;
+}
+
+.home .home__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.home .home__links a:hover {
+  border-bottom-color: currentColor;
+}
+
+/* 图标与文字之间留一点缝（material 的 svg 默认贴着文字） */
+.home .home__links .twemoji,
+.md-typeset .home-pages .twemoji {
+  margin-right: .05em;
+}
+
+/* 卡片放进右栏后不再自带外边距，宽度交给栅格 */
+.home .home__art .hero-art {
+  margin: 0;
+  max-width: none;
+}
+
+/* 首页底部：四个页面入口 */
+.md-typeset .home-pages {
+  margin: 2.2rem auto 0;
+  text-align: center;
+  font-size: .8rem;
+  letter-spacing: .04em;
+  line-height: 1.8;
+  color: var(--md-default-fg-color--light);
+}
+
+.home-pages p {
+  margin: 0;
+}
+
+.home-pages a {
+  color: var(--md-default-fg-color--light);
+}
+
+.home-pages a:hover {
+  color: var(--md-accent-fg-color);
+}
+
+@media screen and (max-width: 59.984em) {
+  .home {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.4rem;
+    min-height: 0;
+    padding-top: .2rem;
+  }
+
+  .home .home__art {
+    order: 2;
+  }
+
+  .md-typeset .home-pages {
+    margin-top: 1.6rem;
+  }
+}
