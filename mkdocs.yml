@@ -2,12 +2,14 @@ site_name: 凯楽斯Kelesssの聖教天堂
 site_url: https://www.kelesss.art
 # 导航栏
 nav:
-  - 🏠首页:
-    - 🏠首页: index.md
-    - ⏲️最近更新: changelog.md
-    - 🙋我要投稿！: commit.md
-  - 🧪化学:
+  - Home:
+    - Home: index.md
+    - 关于我: about.md
+    - 最近更新: changelog.md
+    - 我要投稿: commit.md
+  - 化学:
     - 化学-首页: "chem/index.md"
+    - 卡片墙: "chem/wall.md"
     - 文献阅读:
       - Vol1: "chem/articles/vol1.md"
       - Classical: "chem/articles/Classical.md"
@@ -48,7 +50,7 @@ nav:
       - P: "chem/name-reaction/P.md"
       - R: "chem/name-reaction/R.md"
       - S: "chem/name-reaction/S.md"
-  - 🔢数理:
+  - 数理:
     - 数理-首页: "maphy/index.md"
     - 数学基础:
       - 复变函数: "maphy/math/complex.md"
@@ -65,7 +67,7 @@ nav:
     - 量子物理:
       - 量子力学导论: "maphy/quant-phys/quant-phys-intro.md"
       - 量子统计物理: "maphy/quant-phys/quant-stat.md"
-  - 🖥️计算机:
+  - 计算机:
     - 计算机-首页: "cs/index.md"
     - 机器学习:
       - 机器学习: "cs/ml/machine-learning.md"
@@ -74,7 +76,9 @@ nav:
     - 工具类应用:
       - Git基础: "cs/tools/git.md"
       - LaTeX physics宏包: "cs/tools/physics-pkg.md"
-  - ☕杂货铺:
+  - 研究&项目:
+    - 研究&项目-首页: projects.md
+  - 杂货铺:
     - 杂货铺-首页: "lqbz/index.md"
     - 习作:
       - Genesis Organica: lqbz/writing/Genesis-Organica.md
@@ -93,14 +97,14 @@ nav:
     - 锐评:
       - 锐评所有少女乐队番剧: lqbz/rp/band.md
 
-  - 📚资料:
+  - 资料:
     - 资料-首页: refs/index.md
     - 化学相关书籍: 
       - 物理化学: refs/cbook/phys.md
-      - 无机化学-热门🔥: refs/cbook/inorg.md
-      - 无机化学-拓展💥: refs/cbook/inorg2.md
-      - 有机化学-热门🔥: refs/cbook/org.md
-      - 有机化学-拓展💥: refs/cbook/org2.md
+      - 无机化学-热门: refs/cbook/inorg.md
+      - 无机化学-拓展: refs/cbook/inorg2.md
+      - 有机化学-热门: refs/cbook/org.md
+      - 有机化学-拓展: refs/cbook/org2.md
       - 分析化学: refs/cbook/anal.md
       - 高分子物理和化学: refs/cbook/polymer.md
       - 理论与计算化学: refs/cbook/quant.md
@@ -111,7 +115,7 @@ nav:
       - Krystals: refs/software/krystals.md
     - 化学竞赛题目:
       - PKU&THU春联/金秋营试题: refs/jsexam/pkuthu.md
-  - 📓日记:
+  - 日记:
     - 日记-首页: blog/index.md
 
 use_directory_urls: false
@@ -149,9 +153,9 @@ theme:
     - navigation.path
     - navigation.prune
     - navigation.expand
-    - search suggest
-    - search highlight
-    - search share
+    - search.suggest
+    - search.highlight
+    - search.share
     - navigation.footer
     - navigation.indexes
     - content.code.copy
@@ -159,9 +163,7 @@ theme:
 
 plugins:
   - search:
-      lang: 
-        - zh
-        - en
+      provider: pagefind
   - document-dates:
       recently-updated:
           limit: 6       
@@ -187,7 +189,12 @@ plugins:
   - changelog
   # - heti:
   #     disable_serve: false
-  # - glightbox
+  # 灯箱：图片自动进 GLightbox。务必配合 requirements 里的 >=0.5.3 + selectolax>=1.0.2，
+  # 旧版本在 selectolax 1.0.0/1.0.1 上会把 <img> 连同外层 <a> 一起删掉（全站图片消失）。
+  - glightbox:
+      # 作者头像由 document-dates 在构建时生成（无 src），不跳过会变成空的灯箱
+      skip_classes:
+        - avatar
   # - statistics
   - minify:
       minify_html: true
@@ -195,6 +202,10 @@ plugins:
 hooks:
   - hooks/toc.py
   - hooks/css-cache-bust.py
+  # 站点外壳中英双语：读取 i18n/en.yml，给模板注入译文
+  - hooks/i18n.py
+  # 研究线路：{{ BEGIN_RESEARCH }} 块 → 地铁式时间线
+  - hooks/research.py
 
 #页脚
 extra:
@@ -211,7 +222,7 @@ extra:
         link: https://www.zhihu.com/people/ke-le-kelesss
 copyright: Copyright © 2026 by <a href="https://github.com/SUPERkelesss" target="_blank">Kelesss</a> is licensed under CC BY-SA 4.0
 #页眉
-repo_url: https://github.com/SUPERkelesss/kelesss.art.git
+repo_url: https://github.com/SUPERkelesss/kelesss.art
 repo_name: kelesss.art
 
 markdown_extensions:
@@ -242,6 +253,11 @@ markdown_extensions:
 
 extra_javascript:
   - javascripts/mathjax.js
+  - javascripts/home-hero.js
+  - javascripts/home-welcome.js
+  - javascripts/chem-wall-interactive.js
+  - javascripts/i18n.js
+  - javascripts/research-line.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 #  - javascripts/katex.js
 #  - https://unpkg.com/katex@0/dist/katex.min.js
@@ -254,4 +270,12 @@ extra_css:
 #  - https://unpkg.com/katex@0/dist/katex.min.css
   - stylesheets/extra.css
   - stylesheets/toc-extra.css
+  - stylesheets/home-hero.css
+  - stylesheets/home.css
+  - stylesheets/chem-wall.css
+  - stylesheets/chem-wall-interactive.css
+  - stylesheets/nav-icons.css
+  - stylesheets/i18n.css
+  - stylesheets/research-line.css
   - https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap
+
