@@ -1,4 +1,6 @@
-{% extends "base.html" %}
+{% extends "main.html" %}
+
+{#- 继承 main.html 而不是 base.html：404 页也要带上语言状态与运行时文案补丁 -#}
 
 {% block content %}
 <div style="text-align: center; padding: 0.5rem 1rem;">

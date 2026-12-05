@@ -1,0 +1,36 @@
+{#-
+  双语标记宏（站点外壳文案）
+
+  中文是构建语言，英文来自 i18n/en.yml。每个可翻译文案输出两个 span：
+
+      <span class="i18n-zh">目录</span><span class="i18n-en">Contents</span>
+
+  首屏内联脚本（overrides/main.html）会给 <html> 打上 data-lang，之后由
+  stylesheets/i18n.css 决定显示哪一边 —— 因此不会出现“先中文再闪成英文”。
+
+  用法：
+      {% import "partials/i18n.html" as tr %}
+      {{ tr.nav(nav_item.title) }}          导航标题（页签 / 抽屉 / 面包屑 / 上下页）
+      {{ tr.ui("toc", lang.t("toc")) }}     主题界面文案
+-#}
+
+{% macro dual(zh, en) -%}
+<span class="i18n-zh">{{ zh }}</span><span class="i18n-en" lang="en">{{ en }}</span>
+{%- endmacro %}
+
+
+{# 导航标题：没有译文时保持原样，避免输出重复的无意义 span #}
+{% macro nav(label) -%}
+{%- set en = i18n_nav(label) -%}
+{%- if en == label | string -%}
+{{ label }}
+{%- else -%}
+{{ dual(label, en) }}
+{%- endif -%}
+{%- endmacro %}
+
+
+{# 主题界面文案：key 对应 material 的 language key #}
+{% macro ui(key, zh) -%}
+{{ dual(zh, i18n_ui(key)) }}
+{%- endmacro %}

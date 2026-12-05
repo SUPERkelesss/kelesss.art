@@ -1,0 +1,26 @@
+{#- 语言切换（中文 / English）
+
+  首屏默认语言由 overrides/main.html 的内联脚本按浏览器首选语言决定；
+  点击后写入 localStorage 并刷新页面，让 material 运行时文案（搜索、代码块…）
+  跟着一起换掉。只影响站点外壳，页面正文不翻译。
+-#}
+<div class="kelesss-lang" role="group" aria-label="{{ i18n_ui('switch.label') }}">
+  <button
+    type="button"
+    class="kelesss-lang__button"
+    data-i18n-lang="zh"
+    lang="zh"
+    title="{{ i18n_ui('switch.zh') }}"
+    aria-label="{{ i18n_ui('switch.zh') }}"
+    aria-pressed="false"
+  >中</button>
+  <button
+    type="button"
+    class="kelesss-lang__button"
+    data-i18n-lang="en"
+    lang="en"
+    title="{{ i18n_ui('switch.en') }}"
+    aria-label="{{ i18n_ui('switch.en') }}"
+    aria-pressed="false"
+  >EN</button>
+</div>

@@ -1,0 +1,32 @@
+{#-
+  复制自 materialx 10.2.3 的 partials/top.html，只改“回到页面顶部”的文案：
+  用 tr.ui 输出中英双语标记。升级主题时请重新同步。
+-#}
+{% import "partials/i18n.html" as tr %}
+<div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      {% set icon = config.theme.icon.top or "material/arrow-up" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+      <span>{{ tr.ui("top", lang.t("top")) }}</span>
+    </button>
+    {% if nav and nav.items %}
+      {% set hidden = "" %}
+      {% if page.meta and page.meta.hide and "navigation" in page.meta.hide %}
+        {% set hidden = "hidden" %}
+      {% endif %}
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" {{ hidden }}>
+        {% include ".icons/lucide/panel-left.svg" %}
+      </label>
+    {% endif %}
+    {% if "toc.integrate" not in features %}
+      {% set hidden = "" %}
+      {% if page.meta and page.meta.hide and "toc" in page.meta.hide %}
+        {% set hidden = "hidden" %}
+      {% endif %}
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" {{ hidden }}>
+        {% include ".icons/lucide/panel-right.svg" %}
+      </label>
+    {% endif %}
+  </div>
+</div>

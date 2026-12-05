@@ -1,3 +1,4 @@
+{% import "partials/i18n.html" as tr %}
 {% set title = lang.t("toc") %}
 {% if config.mdx_configs.toc and config.mdx_configs.toc.title %}
   {% set title = config.mdx_configs.toc.title %}
@@ -12,7 +13,12 @@
   {% if toc %}
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      {{ title }}
+      {# 自定义标题不翻译，主题默认的“目录”输出中英双语 #}
+      {% if config.mdx_configs.toc and config.mdx_configs.toc.title %}
+        {{ title }}
+      {% else %}
+        {{ tr.ui("toc", title) }}
+      {% endif %}
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       {% for toc_item in toc %}

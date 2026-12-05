@@ -1,5 +1,54 @@
 {% extends "base.html" %}
 
+{#
+  站点外壳双语（中文 / English）
+  · extrahead —— 首屏就定下语言（本地已选 > 浏览器首选），避免先闪一下中文
+  · config    —— 让 material 的运行时文案（搜索、代码块…）跟上当前语言
+  只切换页眉、页脚、导航等外壳文案，页面正文不翻译。
+  交互逻辑见 javascripts/i18n.js，样式见 stylesheets/i18n.css。
+#}
+
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    (function () {
+      var lang = null;
+      try { lang = window.localStorage.getItem("kelesss.lang"); } catch (e) { }
+      if (lang !== "zh" && lang !== "en") {
+        var list = navigator.languages && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || ""];
+        lang = /^zh\b/i.test(String(list[0] || "")) ? "zh" : "en";
+      }
+      var root = document.documentElement;
+      root.setAttribute("data-lang", lang);
+      if (lang === "en") root.setAttribute("lang", "en");
+    })();
+  </script>
+{% endblock %}
+
+{% block config %}
+  {{ super() }}
+  <script>
+    (function () {
+      var data = {{ i18n_client | tojson }};
+      window.__kelesssI18n = data;
+      if ((document.documentElement.getAttribute("data-lang") || "zh") !== "en") return;
+      var el = document.getElementById("__config");
+      if (!el) return;
+      var config;
+      try { config = JSON.parse(el.textContent); } catch (e) { return; }
+      if (!config || !config.translations) return;
+      for (var key in data.config) {
+        if (Object.prototype.hasOwnProperty.call(data.config, key)) {
+          config.translations[key] = data.config[key];
+        }
+      }
+      el.textContent = JSON.stringify(config);
+    })();
+  </script>
+{% endblock %}
+
 {% block scripts %}
   {{ super() }}
   <script>

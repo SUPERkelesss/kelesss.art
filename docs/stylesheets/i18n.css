@@ -1,0 +1,75 @@
+/* =================================================== */
+/* 站点外壳双语（中文 / English）                          */
+/*   · 构建产物里每个外壳文案都带 .i18n-zh / .i18n-en 两份   */
+/*   · <html data-lang> 决定显示哪一边，缺省（含禁用 JS）时   */
+/*     显示中文；首屏由 overrides/main.html 的内联脚本打标，  */
+/*     点击切换由 javascripts/i18n.js 负责                  */
+/*   · 只影响页眉 / 页脚 / 导航 / 侧栏等外壳，正文不翻译      */
+/* =================================================== */
+
+.i18n-en {
+  display: none;
+}
+
+html[data-lang="en"] .i18n-zh {
+  display: none;
+}
+
+html[data-lang="en"] .i18n-en {
+  display: inline;
+}
+
+/* =================================================== */
+/* 语言切换按钮（页眉：调色板开关与搜索框之间）              */
+/* =================================================== */
+
+.kelesss-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  flex: 0 0 auto;
+  margin: 0 0.1rem;
+}
+
+.kelesss-lang__button {
+  /* 清掉 button 默认外观，颜色跟随页眉前景色 */
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0.1rem;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  opacity: 0.62;
+  padding: 0.25rem 0.22rem;
+  transition: opacity 0.125s, background-color 0.125s;
+}
+
+.kelesss-lang__button:hover,
+.kelesss-lang__button:focus-visible {
+  opacity: 1;
+}
+
+/* 选中态直接由 data-lang 决定：首帧就是对的，不依赖 JS */
+html:not([data-lang="en"]) .kelesss-lang__button[data-i18n-lang="zh"],
+html[data-lang="en"] .kelesss-lang__button[data-i18n-lang="en"] {
+  opacity: 1;
+  font-weight: 700;
+  background-color: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+/* 窄屏时和其它页眉按钮一起收紧一点 */
+@media screen and (max-width: 44.9375em) {
+  .kelesss-lang {
+    margin: 0;
+  }
+
+  .kelesss-lang__button {
+    padding: 0.25rem 0.16rem;
+  }
+}

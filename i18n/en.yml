@@ -1,0 +1,164 @@
+# ===================================================
+# 站点外壳英文文案（页眉 / 页脚 / 导航 / 侧栏 / 搜索框）
+#   · 只翻译“站点外壳”，页面正文保持中文（暂不翻译）
+#   · 由 hooks/i18n.py 读取，模板用 overrides/partials/i18n.html 的宏输出双语标记
+#   · 切换语言只改变 html[data-lang]，显示哪一边由 stylesheets/i18n.css 决定
+#
+# 新增导航条目后，在 nav: 下面补一条同名译文即可；漏掉时构建会打印 warning。
+# 同一个中文标题只写一次：页签、抽屉、面包屑、上下页都走这张表。
+# ===================================================
+
+# ---------- 导航标题（与 mkdocs.yml 的 nav 标题逐字一致） ----------
+nav:
+  "关于我": "About Me"
+  "最近更新": "Recent Updates"
+  "我要投稿": "Submissions"
+
+  # ---- 化学 ----
+  "化学": "Chemistry"
+  "化学-首页": "Chemistry Home"
+  "卡片墙": "Card Wall"
+  "文献阅读": "Paper Reading"
+  "Vol1": "Vol. 1"
+  "Classical": "Classical"
+  "物理化学": "Physical Chemistry"
+  "物理化学I笔记": "Physical Chemistry I Notes"
+  "物理化学II笔记": "Physical Chemistry II Notes"
+  "高等物理化学": "Advanced Physical Chemistry"
+  "相与相图": "Phases & Phase Diagrams"
+  "理论化学": "Theoretical Chemistry"
+  "量子化学": "Quantum Chemistry"
+  "竞赛晶体进阶十讲": "Olympiad Crystal Chemistry: 10 Lectures"
+  "0.前言": "0. Preface"
+  "1.宏观晶体与对称性": "1. Macroscopic Crystals & Symmetry"
+  "2.晶体的表征、Bragg方程与系统消光": "2. Crystal Characterization, Bragg's Law & Systematic Absence"
+  "3.堆积、多面体与晶体构造": "3. Packing, Polyhedra & Crystal Structures"
+  "4.晶体与光电磁": "4. Crystals, Light, Electricity & Magnetism"
+  "5.单质晶体": "5. Elemental Crystals"
+  "6.八面体配位的晶体": "6. Octahedrally Coordinated Crystals"
+  "7.四面体配位的晶体": "7. Tetrahedrally Coordinated Crystals"
+  "8.体心立方": "8. Body-Centered Cubic"
+  "9.分子晶体及其他": "9. Molecular Crystals & Others"
+  "10.晶体中的数学推导": "10. Mathematical Derivations in Crystals"
+  "人名反应": "Name Reactions"
+
+  # ---- 数理 ----
+  "数理": "Math & Physics"
+  "数理-首页": "Math & Physics Home"
+  "数学基础": "Mathematical Foundations"
+  "复变函数": "Complex Analysis"
+  "数学物理方程": "Equations of Mathematical Physics"
+  "微积分概要": "Calculus"
+  "线性代数概要": "Linear Algebra"
+  "概率统计概要": "Probability & Statistics"
+  "热学与热力学": "Thermal Physics & Thermodynamics"
+  "统计热力学": "Statistical Thermodynamics"
+  "统热进阶专题": "Advanced Statistical Thermodynamics"
+  "近平衡态的热力学": "Thermodynamics of Near Equilibrium"
+  "固体物理学": "Solid State Physics"
+  "统计力学笔记": "Statistical Mechanics"
+  "量子物理": "Quantum Physics"
+  "量子力学导论": "Introduction to Quantum Mechanics"
+  "量子统计物理": "Quantum Statistical Physics"
+
+  # ---- 计算机 ----
+  "计算机": "Computer Science"
+  "计算机-首页": "Computer Science Home"
+  "机器学习": "Machine Learning"
+  "数值计算": "Numerical Methods"
+  "计算方法": "Computational Methods"
+  "工具类应用": "Tools"
+  "Git基础": "Git Basics"
+  "LaTeX physics宏包": "LaTeX physics Package"
+
+  # ---- 杂货铺 ----
+  "杂货铺": "Miscellany"
+  "杂货铺-首页": "Miscellany Home"
+  "习作": "Writings"
+  "聖教相关": "Holy Church"
+  "凯楽斯社会学教材": "Kelesss Sociology Course"
+  "弱智题大合集": "Silly Problems Collection"
+  "失重的魅力1": "The Charm of Weightlessness 1"
+  "失重的魅力2": "The Charm of Weightlessness 2"
+  "失重的魅力3": "The Charm of Weightlessness 3"
+  "失重的魅力4": "The Charm of Weightlessness 4"
+  "失重的魅力5": "The Charm of Weightlessness 5"
+  "广义的热重分析": "Generalized Thermogravimetric Analysis"
+  "“汉神杯”元素推断大赛": "“Han Shen Cup” Element Deduction Contest"
+  "γChem 推断题选": "γChem Deduction Problems"
+  "如金 Ruby Gold": "Ruby Gold"
+  "锐评": "Hot Takes"
+  "锐评所有少女乐队番剧": "Hot Takes on All Girls' Band Anime"
+
+  # ---- 资料 ----
+  "资料": "Resources"
+  "资料-首页": "Resources Home"
+  "化学相关书籍": "Chemistry Books"
+  "无机化学-热门": "Inorganic Chemistry (Popular)"
+  "无机化学-拓展": "Inorganic Chemistry (Extended)"
+  "有机化学-热门": "Organic Chemistry (Popular)"
+  "有机化学-拓展": "Organic Chemistry (Extended)"
+  "分析化学": "Analytical Chemistry"
+  "高分子物理和化学": "Polymer Physics & Chemistry"
+  "理论与计算化学": "Theoretical & Computational Chemistry"
+  "其他书籍": "Other Books"
+  "资源分享": "Shared Resources"
+  "化学相关": "Chemistry"
+  "数学相关": "Mathematics"
+  "化学竞赛题目": "Olympiad Problems"
+  "PKU&THU春联/金秋营试题": "PKU & THU Spring Festival / Autumn Camp Papers"
+
+  # ---- 研究&项目 ----
+  "研究&项目": "Research & Projects"
+  "研究&项目-首页": "Research & Projects Home"
+
+  # ---- 日记 ----
+  "日记": "Blog"
+  "日记-首页": "Blog Home"
+  # blog 插件自动生成的导航分区（archive_name / categories_name）
+  "归档": "Archive"
+  "分类": "Categories"
+
+# ---------- 主题界面文案（material language key → 英文） ----------
+# 模板里用 tr.ui(key, 中文) 输出；属性类文案（placeholder / aria-label 等）
+# 由 javascripts/i18n.js 在运行时按同一张表替换。
+ui:
+  "toc": "Contents"
+  "top": "Back to top"
+  "header": "Header"
+  "nav": "Navigation"
+  "tabs": "Tabs"
+  "footer": "Footer"
+  "footer.previous": "Previous"
+  "footer.next": "Next"
+  "search": "Search"
+  "search.placeholder": "Search"
+  "search.share": "Share"
+  "search.reset": "Clear"
+  "search.result.initializer": "Initializing search"
+  "action.skip": "Skip to content"
+  "source": "Go to repository"
+  "select.language": "Select language"
+  # 语言切换按钮自身（两种语言下都用这套写法）
+  "switch.label": "Language / 语言"
+  "switch.zh": "简体中文"
+  "switch.en": "English"
+
+# ---------- material 运行时字符串（注入 #__config 的 translations） ----------
+config:
+  "clipboard.copy": "Copy to clipboard"
+  "clipboard.copied": "Copied to clipboard"
+  "code.download": "Download"
+  "code.collapse": "Collapse"
+  "code.expand": "Expand remaining # lines"
+  "code.select": "Toggle line selection"
+  "search.result.placeholder": "Type to start searching"
+  "search.result.none": "No matching documents"
+  "search.result.one": "1 matching document"
+  "search.result.other": "# matching documents"
+  "search.result.more.one": "1 more on this page"
+  "search.result.more.other": "# more on this page"
+  "search.result.term.missing": "Missing"
+  "search.offline": "Switch to Lunr for offline search"
+  "select.version": "Select version"
+

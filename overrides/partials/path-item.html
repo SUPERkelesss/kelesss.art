@@ -1,0 +1,31 @@
+{#-
+  复制自 materialx 10.2.3 的 partials/path-item.html，只改 render_content：
+  面包屑标题输出中英双语标记（tr.nav）。升级主题时请重新同步。
+-#}
+{% import "partials/i18n.html" as tr %}
+{% macro render_content(nav_item) %}
+  <span class="md-ellipsis">
+    {{ tr.nav(nav_item.title) }}
+  </span>
+{% endmacro %}
+{% macro render(nav_item, ref) %}
+  {% set ref = ref or nav_item %}
+  {% if nav_item.children %}
+    {% set first = nav_item.children | first %}
+    {% if first.children %}
+      {{ render(first, ref) }}
+    {% else %}
+      <li class="md-path__item">
+        <a href="{{ first.url | url }}" class="md-path__link">
+          {{ render_content(ref) }}
+        </a>
+      </li>
+    {% endif %}
+  {% else %}
+    <li class="md-path__item">
+      <a href="{{ nav_item.url | url }}" class="md-path__link">
+        {{ render_content(ref) }}
+      </a>
+    </li>
+  {% endif %}
+{% endmacro %}
