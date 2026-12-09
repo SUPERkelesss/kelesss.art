@@ -2,8 +2,9 @@
 changelog: True
 ---
 
-!!! abstract "说明"
-    记录本网站建站以来的页面新建及改动。课程笔记类页面仅在结束时体现。
+## 最近更新的页面
+
+<!-- RECENTLY_UPDATED_DOCS -->
 
 
 {{ placeholder }}

@@ -518,3 +518,25 @@
     grid-column: 2;
   }
 }
+
+/* ---------- 更新日志：变更类型标签 ---------- */
+/* HTML 由 hooks/changelog.py 生成，其余样式复用上面的 .rl-* */
+.md-typeset .rl-tag--newpage {
+  color: #00796b;
+  background: color-mix(in srgb, #00796b 14%, transparent);
+}
+
+.md-typeset .rl-tag--pageupdate {
+  color: #b26a00;
+  background: color-mix(in srgb, #b26a00 16%, transparent);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .rl-tag--newpage {
+  color: #4db6ac;
+  background: color-mix(in srgb, #4db6ac 18%, transparent);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .rl-tag--pageupdate {
+  color: #ffb74d;
+  background: color-mix(in srgb, #ffb74d 18%, transparent);
+}
