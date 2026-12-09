@@ -1,0 +1,16 @@
+/* =================================================== */
+/* 页脚 (Footer) */
+/* =================================================== */
+
+/* 备案号那一行：三个链接之间的间距。
+   不要在 copyright.html 里敲空格——HTML 会把连续空白折叠成一个，
+   minify_html 还会把标签之间的空白整段删掉，所以怎么加都一样宽。
+   调宽/窄只改 column-gap；窄屏换行后的行间距改 row-gap。 */
+.md-copyright__beian {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1em;
+  row-gap: 0.35em;
+  text-align: left;
+}

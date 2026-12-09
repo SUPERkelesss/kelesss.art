@@ -17,7 +17,7 @@ comments: false
 
 <div class="home__links" markdown>
 
-[:material-script-text-outline: 我的项目&研究](projects.md) · [:material-clock-outline: 最近更新](changelog.md) · [:material-ghost-outline: 关于我](about.md) · [:material-send-outline: 我要投稿](commit.md)
+[:material-script-text-outline: 我的研究](research/index.md){: .home__btn .home__btn--solid } [:material-clock-outline: 最近更新](changelog.md){: .home__btn .home__btn--solid } [:material-ghost-outline: 关于我](about.md){: .home__btn .home__btn--ghost } [:material-send-outline: 我要投稿](commit.md){: .home__btn .home__btn--ghost }
 
 </div>
 
@@ -34,16 +34,3 @@ comments: false
 </div>
 
 </div>
-
-<div class="home-pages" markdown>
-
-[Home](index.md) · [关于我](about.md) · [最近更新](changelog.md) · [我要投稿](commit.md)
-
-</div>
-
-背景是 [可互动卡片墙](chem/wall.md)（777 张）的一帧 · 点背景也能进去 · 数据来自 Wikidata / 中文维基百科 / PubChem · 结构图 Wikimedia Commons（PD / CC BY 4.0 / CC BY-SA 3.0）
-{: .home-credit }
-
-
-
-

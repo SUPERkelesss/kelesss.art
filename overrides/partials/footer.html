@@ -1,12 +1,18 @@
 {#-
-  复制自 materialx 10.2.3 的 partials/footer.html，只改了两处文案：
-  “上一页 / 下一页”用 tr.ui，页面标题用 tr.nav 输出双语标记。
-  （aria-label 仍用中文，因为它拼的是中文页面标题，读屏时反而更一致。）
+  复制自 materialx 10.2.3 的 partials/footer.html，改了两处：
+  1. 文案：“上一页 / 下一页”用 tr.ui，页面标题用 tr.nav 输出双语标记。
+     （aria-label 仍用中文，因为它拼的是中文页面标题，读屏时反而更一致。）
+  2. 首页不渲染“上一页 / 下一页”栏，版权与社交图标照旧。
+     注意不能用 page.is_homepage：它要求页面在导航里是顶层节点，而本站的
+     index.md 被放在 nav 的 Home 分组下，parent 不为 None，永远 False。
+     这里改用源文件路径判断，只精确命中 docs/index.md。
   升级主题时请重新同步。
 -#}
 {% import "partials/i18n.html" as tr %}
 <footer class="md-footer">
-  {% if "navigation.footer" in features %}
+  {#- 首页只保留版权栏，不要“上一页 / 下一页”的翻页导航。 -#}
+  {% set is_home = page is not none and page.file.src_uri == "index.md" %}
+  {% if "navigation.footer" in features and not is_home %}
     {% if page.previous_page or page.next_page %}
       {% if page.meta and page.meta.hide %}
         {% set hidden = "hidden" if "footer" in page.meta.hide %}

@@ -332,3 +332,47 @@ a:hover strong {
   background: linear-gradient(90deg, rgba(187, 134, 252, 0.08), transparent);
   color: rgba(255, 255, 255, 0.9);
 }
+
+/* =================================================== */
+/* 页面一级标题 (Page title)                             */
+/*   渐变字（深紫 → 淡紫）+ 渐隐底线。只作用在正文容器顶部的 h1，
+     首页的 .home__eyebrow 是嵌套结构，不受影响            */
+/* =================================================== */
+
+.md-content .md-content__inner.md-typeset > h1 {
+  position: relative;
+  margin: 0 0 1em;
+  padding: 0 0 .38em;
+  font-size: 2.1em;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.32;
+  background-image: linear-gradient(100deg, #8e5ce0 0%, #b79bf0 45%, #e6dbff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+}
+
+/* 标题里的 ¶ 锚点会跟着透明、还会被挤到下一行，直接收起来 */
+.md-content .md-content__inner.md-typeset > h1 .headerlink {
+  display: none;
+}
+
+/* 渐隐底线：和 h2 的短下划线区分开 */
+.md-content .md-content__inner.md-typeset > h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7e57c2, rgba(179, 157, 219, .55) 45%, transparent 88%);
+  opacity: .6;
+}
+
+/* 浅色模式：同一条紫渐变压暗，避免淡紫在浅底上发灰 */
+[data-md-color-scheme="default"] .md-content .md-content__inner.md-typeset > h1 {
+  background-image: linear-gradient(100deg, #4b2a86 0%, #7e57c2 50%, #b39ddb 100%);
+}
