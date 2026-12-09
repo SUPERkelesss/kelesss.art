@@ -1,0 +1,140 @@
+/* =================================================== */
+/* 字体 (Typography)                                    */
+/* 全部自托管在 docs/fonts/，不依赖任何外部 CDN            */
+/*   · 中文正文：思源宋体（Noto Serif SC，字重 500）        */
+/*   · 中文标题：思源黑体（Noto Sans SC，700）              */
+/*   · 英文正文：Source Serif 4                          */
+/*   · 英文标题：Inter 700                               */
+/*   · 日记 blog/ 正文：霞鹜文楷（LXGW WenKai）             */
+/*   · 代码：JetBrains Mono                              */
+/* 中文字体按站内实际用字做了子集，新增生僻字若缺字形会回落系统字体 */
+/* =================================================== */
+
+/* ---- 中文：思源宋体 / 思源黑体（可变字重，一个文件带全字重） ---- */
+@font-face {
+  font-family: "Kelesss Serif SC";
+  src: url("../fonts/noto-serif-sc-vf.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kelesss Sans SC";
+  src: url("../fonts/noto-sans-sc-vf.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kelesss WenKai";
+  src: url("../fonts/lxgw-wenkai-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- 英文：Source Serif 4（正文） / Inter（标题、外壳） ---- */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- 等宽：JetBrains Mono ---- */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 外壳：导航、搜索、页脚、按钮 —— 英文 Inter，中文思源黑体 */
+  --md-text-font: "Inter", "Kelesss Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --md-code-font: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  --kelesss-font-sans: "Inter", "Kelesss Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --kelesss-font-serif: "Source Serif 4", "Kelesss Serif SC", "Songti SC", "SimSun", serif;
+  --kelesss-font-kai: "Kelesss WenKai", "LXGW WenKai", "Kaiti SC", "STKaiti", serif;
+}
+
+/* 正文：宋体。宋体在屏幕上偏细，字重抬到 500 才不发虚。
+   只作用在正文容器（.md-content）里，页眉页脚等外壳继续用黑体。 */
+.md-content .md-typeset {
+  font-family: var(--kelesss-font-serif);
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+/* 标题：思源黑体；英文标题走 Inter 粗体 */
+.md-content .md-typeset h1,
+.md-content .md-typeset h2,
+.md-content .md-typeset h3,
+.md-content .md-typeset h4,
+.md-content .md-typeset h5,
+.md-content .md-typeset h6 {
+  font-family: var(--kelesss-font-sans);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* 表格、代码块不跟着正文的 1.8 行高与 500 字重走 */
+.md-content .md-typeset table {
+  line-height: 1.5;
+}
+
+.md-content .md-typeset code,
+.md-content .md-typeset pre,
+.md-content .md-typeset kbd {
+  font-weight: 400;
+}
+
+/* 日记分类（blog/）：正文换成霞鹜文楷，标题仍是黑体。
+   data-section 由 overrides/main.html 的 <head> 脚本按 URL 打上，
+   首屏就生效，instant 跳转时由页尾脚本重新同步。 */
+html[data-section="blog"] .md-content .md-typeset {
+  font-family: var(--kelesss-font-kai);
+  font-weight: 400;
+}
+
+/* 首页入口是界面元素而非正文，用黑体 */
+.home .home__links a.home__btn {
+  font-family: var(--kelesss-font-sans);
+}

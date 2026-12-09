@@ -23,6 +23,22 @@
       var root = document.documentElement;
       root.setAttribute("data-lang", lang);
       if (lang === "en") root.setAttribute("lang", "en");
+
+      /* 日记分类（blog/）正文换霞鹜文楷：首屏就打好标记，避免先闪一下宋体。
+         样式见 stylesheets/fonts.css；instant 跳转后由页尾脚本重新同步。 */
+      root.setAttribute(
+        "data-section",
+        /(^|\/)blog(\/|$)/.test(location.pathname) ? "blog" : ""
+      );
+
+      /* 日记分类（blog/）阅读警告：中文界面进来先虚化再加框，
+         标记在首屏就打好，避免正文先露一下再糊掉。
+         交互见 javascripts/blog-gate.js，样式见 stylesheets/blog-gate.css。 */
+      if (lang === "zh" && /(^|\/)blog(\/|$)/.test(location.pathname)) {
+        var seen = false;
+        try { seen = window.sessionStorage.getItem("kelesss.blogGate") === "1"; } catch (e) { }
+        if (!seen) root.classList.add("kelesss-gated");
+      }
     })();
   </script>
 {% endblock %}
@@ -50,7 +66,42 @@
 {% endblock %}
 
 {% block scripts %}
+  {#- 日记分类（blog/）的阅读警告：始终随页面输出，显示与否由
+      <html class="kelesss-gated"> 决定（见 stylesheets/blog-gate.css）-#}
+  <div class="kelesss-blog-gate" id="kelesss-blog-gate" role="dialog" aria-modal="true"
+       aria-labelledby="kelesss-blog-gate-title" aria-describedby="kelesss-blog-gate-text">
+    <div class="kelesss-blog-gate__panel">
+      <p class="kelesss-blog-gate__title" id="kelesss-blog-gate-title">警告！</p>
+      <p class="kelesss-blog-gate__text" id="kelesss-blog-gate-text">
+        本分类存放与研究与学术完全无关的私人内容，<strong>可能会引起您的不适</strong>
+      </p>
+      <p class="kelesss-blog-gate__ask">是否确认继续阅读本分类？</p>
+      <div class="kelesss-blog-gate__actions">
+        <button class="kelesss-blog-gate__button" type="button" data-blog-gate-action="back">回退至上一页面</button>
+        <button class="kelesss-blog-gate__button kelesss-blog-gate__button--primary" type="button" data-blog-gate-action="confirm">确认</button>
+      </div>
+    </div>
+  </div>
   {{ super() }}
+  <script>
+    /* 日记分类的 data-section 在 instant 跳转后要重新判定（<html> 属性不会自动更新） */
+    (function () {
+      function sync() {
+        document.documentElement.setAttribute(
+          "data-section",
+          /(^|\/)blog(\/|$)/.test(location.pathname) ? "blog" : ""
+        );
+      }
+      function hook() {
+        if (window.document$ && typeof window.document$.subscribe === "function") {
+          window.document$.subscribe(sync);
+        }
+      }
+      hook();
+      document.addEventListener("DOMContentLoaded", hook);
+      if (document.readyState !== "loading") sync();
+    })();
+  </script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
