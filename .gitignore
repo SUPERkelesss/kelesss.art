@@ -13,3 +13,4 @@ venv/
 
 # Local scratch workspace: card-wall generators, previews, downloaded thumbnails
 work/
+docs/.dates_cache.jsonl
