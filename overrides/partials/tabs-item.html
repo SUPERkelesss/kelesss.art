@@ -23,14 +23,15 @@
     {% if first.children %}
       {{ render(first, ref) }}
     {% else %}
-      <li class="{{ class }}">
+      {#- 日记（blog/）分类：英文界面下隐藏，见 stylesheets/blog-gate.css -#}
+      <li class="{{ class }}{% if first.url is defined and first.url and first.url.startswith('blog/') %} kelesss-blog{% endif %}">
         <a href="{{ first.url | url }}" class="md-tabs__link">
           {{ render_content(first, ref) }}
         </a>
       </li>
     {% endif %}
   {% else %}
-    <li class="{{ class }}">
+    <li class="{{ class }}{% if nav_item.url is defined and nav_item.url and nav_item.url.startswith('blog/') %} kelesss-blog{% endif %}">
       <a href="{{ nav_item.url | url }}" class="md-tabs__link">
         {{ render_content(nav_item) }}
       </a>

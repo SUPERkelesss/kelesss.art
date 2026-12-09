@@ -4,7 +4,7 @@
 
 :material-alert-outline: 投稿方式：添加我的任一联系方式并发送投稿内容：
 
-- QQ：**2498524868**
+- QQ：**keless5fly**
 - 微信号：**kelesss666666**
 
 :material-alert-outline: 投稿内容：

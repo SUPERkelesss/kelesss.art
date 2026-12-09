@@ -1,7 +1,7 @@
-# 关于我
+# 关于我和本网站
 
-![homepage](imgs\homepage-dark.png#only-dark){ loading=lazy }
-![homepage](imgs\homepage-light.png#only-light){ loading=lazy }
+![homepage](imgs\homepage-dark-new.png#only-dark){ loading=lazy }
+![homepage](imgs\homepage-light-new.png#only-light){ loading=lazy }
 
 <center>天地玄黄，宇宙洪荒。溯游从之，宛在水中央。</center>
 
@@ -20,17 +20,19 @@
 
 ---
 
-## 最近更新的页面
-
-<!-- RECENTLY_UPDATED_DOCS -->
-
----
-
 ## 这是什么？
 
 这是我（凯楽斯kelesss）在2025年9月25日想不开建立的一个个人网站，储存一些关于自己的笔记及想法，也欢迎大家查看或转载。你可以点击**上方标签页（或移动端左上方选项）**切换栏目：
 
 <div class="grid cards" markdown>
+-   :material-lightbulb-on-outline:   __研究__
+
+    ---
+
+    在做的课题与研究线路
+
+    [:octicons-arrow-right-24: 点击了解](research/index.md)
+
 -   :simple-moleculer:   __化学__ 
 
     ---

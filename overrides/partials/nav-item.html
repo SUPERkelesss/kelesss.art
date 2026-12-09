@@ -65,6 +65,16 @@
       {% set nav_item = page %}
     {% endif %}
   {% endif %}
+  {#- 日记（blog/）分类：英文界面下整段隐藏，标记交给 stylesheets/blog-gate.css。
+      剪枝（prune）后的分区自己不带 url，取它要渲染的那个子项判断。 -#}
+  {% if nav_item.url is defined and nav_item.url and nav_item.url.startswith("blog/") %}
+    {% set class = class ~ " kelesss-blog" %}
+  {% elif nav_item.children %}
+    {% set blog_child = nav_item.children | first %}
+    {% if blog_child.url is defined and blog_child.url and blog_child.url.startswith("blog/") %}
+      {% set class = class ~ " kelesss-blog" %}
+    {% endif %}
+  {% endif %}
   {% if nav_item.children %}
     {% set _ = namespace(index = none) %}
     {% if "navigation.indexes" in features %}

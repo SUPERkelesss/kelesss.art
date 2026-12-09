@@ -108,9 +108,11 @@ nav:
   "化学竞赛题目": "Olympiad Problems"
   "PKU&THU春联/金秋营试题": "PKU & THU Spring Festival / Autumn Camp Papers"
 
-  # ---- 研究&项目 ----
-  "研究&项目": "Research & Projects"
-  "研究&项目-首页": "Research & Projects Home"
+  # ---- 研究 ----
+  "研究": "Research"
+  "研究-首页": "Research Home"
+  "研究线路": "Research Lines"
+  "研究线路模板": "Research Line Template"
 
   # ---- 日记 ----
   "日记": "Blog"

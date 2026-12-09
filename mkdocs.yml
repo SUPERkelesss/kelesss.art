@@ -7,6 +7,10 @@ nav:
     - 关于我: about.md
     - 最近更新: changelog.md
     - 我要投稿: commit.md
+  - 研究:
+    - 研究-首页: "research/index.md"
+    - 研究线路:
+      - 研究线路模板: "research/example.md"
   - 化学:
     - 化学-首页: "chem/index.md"
     - 卡片墙: "chem/wall.md"
@@ -76,8 +80,6 @@ nav:
     - 工具类应用:
       - Git基础: "cs/tools/git.md"
       - LaTeX physics宏包: "cs/tools/physics-pkg.md"
-  - 研究&项目:
-    - 研究&项目-首页: projects.md
   - 杂货铺:
     - 杂货铺-首页: "lqbz/index.md"
     - 习作:
@@ -124,6 +126,9 @@ use_directory_urls: false
 theme:
   name: materialx
   custom_dir: overrides
+  # 字体全部自托管在 docs/fonts/，见 stylesheets/fonts.css。
+  # false 关掉 material 自带的 Roboto / Roboto Mono 外链（国内不可靠且已被覆盖）。
+  font: false
 
   palette: 
     - media: "(prefers-color-scheme: dark)"
@@ -133,7 +138,7 @@ theme:
       toggle:
         icon: material/weather-night
         name: Switch to light mode
-    - media: "(prefers-color-scheme: dark)"
+    - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: deep purple
       accent: purple
@@ -185,8 +190,12 @@ plugins:
   - meta
   - blog: 
       blog_toc: true
-      archive_date_format: MMMM yyyy
-  - changelog
+      # 归档只按「年」分组：archive_url_date_format 未改，沿用默认的 yyyy
+      # （生成 blog/archive/2026.html 这类整年页面）。标题格式必须与分组同粒度，
+      # 否则插件会给整年的归档页取该年最新一篇文章的月份当标题，
+      # 出现「十一月 2026」这种把某个月份安在整年归档上的错标。
+      archive_date_format: yyyy
+  # 更新日志改为 hooks/changelog.py 渲染（见 hooks 段），不再用 changelog 插件
   # - heti:
   #     disable_serve: false
   # 灯箱：图片自动进 GLightbox。务必配合 requirements 里的 >=0.5.3 + selectolax>=1.0.2，
@@ -204,22 +213,26 @@ hooks:
   - hooks/css-cache-bust.py
   # 站点外壳中英双语：读取 i18n/en.yml，给模板注入译文
   - hooks/i18n.py
+  # 更新日志：docs/changelog.yml → 地铁式时间线（复用研究线路的样式）
+  - hooks/changelog.py
   # 研究线路：{{ BEGIN_RESEARCH }} 块 → 地铁式时间线
   - hooks/research.py
 
 #页脚
 extra:
     social:
+      # 五个图标统一用 Font Awesome 品牌字形（同一套笔画/尺寸，观感一致），
+      # 顺序固定：GitHub / bilibili / X / YouTube / QQ 群
       - icon: fontawesome/brands/github
         link: https://github.com/SUPERkelesss
-      - icon: bilibili-fill
+      - icon: fontawesome/brands/bilibili
         link: https://space.bilibili.com/334614292
-      - icon: QQgroup
+      - icon: fontawesome/brands/x-twitter
+        link: https://x.com/SUPER_kelesss
+      - icon: fontawesome/brands/youtube
+        link: https://www.youtube.com/@SUPERkelesss
+      - icon: fontawesome/brands/qq
         link: https://qm.qq.com/q/YXattqg3Kg
-      - icon: rednote
-        link: https://www.xiaohongshu.com/user/profile/659dd609000000002001ca3b
-      - icon: zhihu
-        link: https://www.zhihu.com/people/ke-le-kelesss
 copyright: Copyright © 2026 by <a href="https://github.com/SUPERkelesss" target="_blank">Kelesss</a> is licensed under CC BY-SA 4.0
 #页眉
 repo_url: https://github.com/SUPERkelesss/kelesss.art
@@ -257,6 +270,8 @@ extra_javascript:
   - javascripts/home-welcome.js
   - javascripts/chem-wall-interactive.js
   - javascripts/i18n.js
+  # 日记分类阅读警告：英文界面隐藏入口，中文界面进来先虚化再确认
+  - javascripts/blog-gate.js
   - javascripts/research-line.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 #  - javascripts/katex.js
@@ -269,6 +284,7 @@ extra_javascript:
 extra_css:
 #  - https://unpkg.com/katex@0/dist/katex.min.css
   - stylesheets/extra.css
+  - stylesheets/fonts.css
   - stylesheets/toc-extra.css
   - stylesheets/home-hero.css
   - stylesheets/home.css
@@ -276,6 +292,7 @@ extra_css:
   - stylesheets/chem-wall-interactive.css
   - stylesheets/nav-icons.css
   - stylesheets/i18n.css
+  - stylesheets/blog-gate.css
   - stylesheets/research-line.css
-  - https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap
+  - stylesheets/footer.css
 
