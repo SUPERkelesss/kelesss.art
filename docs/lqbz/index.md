@@ -1,4 +1,4 @@
-# 杂货铺-导航
+# 杂货铺 - 目录页
 
 ![img](index.assets/card-after-training.png)
 

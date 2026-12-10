@@ -1,14 +1,19 @@
-# 研究-导航
+# 研究 - 目录页
 
 ![img](index.assets/card.jpg)
 
-> The first principle is that you must not fool yourself — and you are the easiest person to fool.
+> 発見というのは、その情的にわかっているものが知的にわかるということです。
 >
-> **第一原则是：你不能欺骗自己——而你自己是最容易被欺骗的那个人。**
+> **所谓发现，就是将感性中已经领悟的事物，在理性中重新理解。**
 >
-> <p align = "right">—— Richard Feynman</p>
+> <p align = "right">—— 冈洁『数学する人生』</p>
 
 {{ BEGIN_TOC }}
-- 研究线路:
+- 综合工作流:
     - 研究线路模板: example
+- ML/MM 方法
+- 增强采样方法
+- 前沿 Transformer 研究的嵌入应用
+- 兴趣类项目
+- AI 辅助的数学证明
 {{ END_TOC }}

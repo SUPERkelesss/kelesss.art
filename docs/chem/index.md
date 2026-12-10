@@ -1,4 +1,4 @@
-# 化学-导航
+# 化学 - 目录页
 
 ![card_after_training](index.assets/card-after-training.png)
 

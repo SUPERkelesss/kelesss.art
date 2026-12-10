@@ -1,4 +1,4 @@
-# 数理-导航
+# 数理 - 目录页
 
 ![img](index.assets/card-after-training.png)
 
