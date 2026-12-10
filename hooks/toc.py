@@ -61,6 +61,9 @@ def _get_toc_items(toc: dict, base: str) -> list:
     for i, part in enumerate(toc):
         item = dict()
         item["n"] = i
+        # 允许只写标题、还没有子页的条目（纯字符串，例如 "- ML/MM 方法"）
+        if isinstance(part, str):
+            part = {part: []}
         title = list(part.keys())[0]
         if "[note]" in title:
             item["note"] = True
@@ -104,6 +107,9 @@ def _get_toc_items_html(toc: dict, base: str) -> list:
     for i, part in enumerate(toc):
         item = dict()
         item["n"] = i
+        # 允许只写标题、还没有子页的条目（纯字符串，例如 "- ML/MM 方法"）
+        if isinstance(part, str):
+            part = {part: []}
         title = list(part.keys())[0]
         if "[note]" in title:
             item["note"] = True
