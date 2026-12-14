@@ -1,11 +1,10 @@
 /* =================================================== */
-/* /chem/wall.html · 777 张化学卡片：拖动、堆积、点亮、保存    */
+/* /wall.html · 化学卡片：拖动、堆积、点亮、保存    */
 /* 无依赖；兼容 Material 的 instant loading                 */
 /*                                                         */
 /* 流畅度：                                                 */
-/*   · 777 个卡片节点启动时一次建好，交互中不再插入/删除 DOM     */
-/*   · 遮挡剔除：静止卡片放进空间网格，只显示露在表面的卡；     */
-/*     拖动时静止卡之间的遮挡不变，不必每帧重算                 */
+/*   · 保留全套编号，仅为当前屏幕的一批卡创建节点     */
+/*   · 浏览器负责层叠绘制，空间网格只用于命中和补空位          */
 /*   · 物理只遍历运动中的卡，每帧只写这些卡的 transform        */
 /*   · 命中测试走网格，卡片节点本身不接收指针事件              */
 /*   · 缩略图 decoding=async，在合成线程解码                   */
@@ -16,6 +15,7 @@
   "use strict";
 
   var APP = null, STAGE = null, LAYER = null, HIT = null, DATA = null;
+  var english = false;
   var CARDS = [];          /* 按编号 */
   var ORDER = [];          /* 按 z 从上到下 */
   var DRAW = [];           /* 当前显示的卡 */
@@ -24,7 +24,7 @@
   var CARD_RATIO = 683 / 512;   /* 高 / 宽；由 cards.json 的 meta 覆盖 */
   var TOP_Z = 0;
   var raf = 0, lastFrame = 0;
-  var surfaceDirty = true, surfaceMark = 0;
+  var surfaceDirty = true;
   var GRID = [], GRID_S = 200, GRID_C = 0, GRID_R = 0;
   var drag = null, hover = null, active = null;
   var mountedApp = null, cleanups = [], timers = [];
@@ -87,6 +87,11 @@
     return m ? decodeURIComponent(m[1]) : null;
   }
 
+  // Cookie 槽位沿用首次 888 张卡组的顺序，显示编号可独立调整。
+  function collectionIndex(card) {
+    return card.collectionIndex == null ? card.i : card.collectionIndex;
+  }
+
   function readCookie(n) {
     var raw = cookieValue(COOKIE);
     var legacy = false;
@@ -97,11 +102,19 @@
     if (!raw) return null;
     try {
       var bytes = unb64url(raw);
-      if (bytes.length !== n * 3 && !(legacy && bytes.length === 500 * 3)) return null;
+      // 追加卡片时保留已有编号的记录，只接受已发布过的完整长度。
+      var priorCount = legacy ? 500 : 777;
+      if (bytes.length !== n * 3 && !(n > priorCount && bytes.length === priorCount * 3)) return null;
       var out = new Array(n).fill(null);
-      var m = Math.min(n, Math.floor(bytes.length / 3));
-      for (var i = 0; i < m; i++) {
-        if (bytes[i * 3]) out[i] = bytes[i * 3 + 1] * 256 + bytes[i * 3 + 2];
+      for (var i = 0; i < n; i++) {
+        // 旧卡组的脯氨酸和立方烷随分子迁移，不能把旧 088 的记录交给环辛四烯。
+        var card = DATA.cards[i];
+        var moved = bytes.length < 888 * 3 && card.previousIndex != null;
+        var offset = 3 * (moved ? card.previousIndex : collectionIndex(card));
+        var revision = moved ? 1 : (card.revision || 1);
+        if (bytes[offset] === revision) {
+          out[i] = bytes[offset + 1] * 256 + bytes[offset + 2];
+        }
       }
       return out;
     } catch (e) {
@@ -114,12 +127,97 @@
     var bytes = new Uint8Array(CARDS.length * 3);
     for (var i = 0; i < CARDS.length; i++) {
       if (litDays[i] === null || litDays[i] === undefined) continue;
-      bytes[i * 3] = 1;
-      bytes[i * 3 + 1] = (litDays[i] >> 8) & 255;
-      bytes[i * 3 + 2] = litDays[i] & 255;
+      var offset = collectionIndex(DATA.cards[i]) * 3;
+      bytes[offset] = DATA.cards[i].revision || 1;
+      bytes[offset + 1] = (litDays[i] >> 8) & 255;
+      bytes[offset + 2] = litDays[i] & 255;
     }
     document.cookie = COOKIE + "=" + encodeURIComponent(b64url(bytes)) +
       "; path=/; max-age=31536000; SameSite=Lax";
+  }
+
+  function tr(zh, en) { return english ? en : zh; }
+  function cardName(c) { return english ? c.data.name_en : c.data.name_zh; }
+
+  function displayLanguage() {
+    APP.lang = tr("zh-CN", "en");
+    APP.querySelectorAll(".wall-language").forEach(function (btn) {
+      btn.textContent = tr("EN", "中文");
+      btn.setAttribute("aria-label", tr("English cards", "中文卡片"));
+    });
+    $("#wall-today-label").textContent = tr("今日点亮", "Today");
+    $("#wall-motion").textContent = tr("摇一摇", "Shake");
+    $(".wall-help > span").textContent = tr("拖动卡片拨动 · 点击放大", "Drag to move · Tap to enlarge");
+    $(".wall-help__sub").textContent = tr("移动端滑动 / 摇一摇 shuffle", "Swipe or shake to shuffle");
+    [
+      [".wall-back", "返回首页", "Home"],
+      [".wall-stage", "可拖动的化学卡片墙", "Draggable chemical card wall"],
+      [".wall-modal__panel", "化学卡片详情", "Chemical card details"],
+      [".wall-modal__close", "关闭", "Close"],
+      ["#wall-save", "保存卡片", "Save card"],
+      ["#wall-copy", "复制到剪贴板", "Copy image"]
+    ].forEach(function (row) {
+      var el = $(row[0]), label = tr(row[1], row[2]);
+      el.setAttribute("aria-label", label);
+      if (el.hasAttribute("title")) el.title = label;
+    });
+  }
+
+  function loadDeck(base, en) {
+    return fetch(base + (en ? "en/cards.json" : "cards.json"), { cache: "no-cache" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function (data) {
+        data.base = base + (en ? "en/" : "");
+        return data;
+      });
+  }
+
+  function setArtwork(c, d) {
+    var rev = d.assetRevision || d.revision;
+    var version = rev ? "?v=" + rev : "";
+    c.data = d;
+    c.full = d.img + version;
+    c.thumb = (d.thumb || d.img) + version;
+    c.pngPromise = null;
+  }
+
+  function switchDeck() {
+    var en = !english, token = fetchToken;
+    var buttons = APP.querySelectorAll(".wall-language");
+    buttons.forEach(function (btn) { btn.disabled = true; });
+    loadDeck(deckBase(), en).then(function (data) {
+      if (token !== fetchToken) return;
+      if (data.cards.length !== CARDS.length || data.cards.some(function (d, i) {
+        return d.i !== i || d.id !== CARDS[i].data.id;
+      })) throw new Error("Deck IDs differ");
+      DATA = data;
+      english = en;
+      pendingSrc = null;
+      fullCache = { i: -1 };
+      CARDS.forEach(function (c, i) {
+        setArtwork(c, data.cards[i]);
+        if (!c.imgEl) return;
+        if (c.shown) c.imgEl.src = DATA.base + c.thumb;
+        else c.imgEl.removeAttribute("src");
+      });
+      displayLanguage();
+      if (active) displayCard(active);
+      var url = new URL(window.location.href);
+      url.searchParams.set("cards", tr("zh", "en"));
+      history.replaceState(history.state, "", url.href);
+    }).catch(function (error) {
+      if (token !== fetchToken) return;
+      console.error("[chem-wall]", error);
+      toast(tr("卡片语言切换失败", "Could not switch card language"));
+    }).finally(function () {
+      buttons.forEach(function (btn) { btn.disabled = false; });
+    });
+  }
+
+  function deckBase() {
+    return new URL(APP.getAttribute("data-base") || "assets/chem-cards/wall/", window.location.href).href;
   }
 
   function refreshHUD() {
@@ -153,7 +251,8 @@
 
   /* 卡片高度随舞台宽度变化，范围与原先 600 × 683 卡片一致 */
   function sizeCards() {
-    CARD_H = clamp(W * 0.131, 127, 216);
+    /* 大屏按面积放大，单层约 52 张以内，避免竖屏或 4K 下节点数暴涨。 */
+    CARD_H = Math.max(clamp(W * 0.124, 120, 216), Math.sqrt(W * H * CARD_RATIO / 52));
     CARD_W = CARD_H / CARD_RATIO;
     GRID_S = Math.max(64, Math.round(CARD_H * 0.8));
     if (LAYER) {
@@ -209,7 +308,13 @@
     c.el.style.zIndex = String(c.z);
   }
 
+  function stamp(el, c) {
+    el.textContent = formatDay(c.litDay);
+    el.style.setProperty("--stamp-angle", [-6, 4, -4, 3, -5][c.i % 5] + "deg");
+  }
+
   function applyLit(c) {
+    if (!c.el) return;
     var lit = isLit(c);
     c.el.classList.toggle("is-lit", lit);
     if (lit) {
@@ -218,18 +323,11 @@
         c.dateEl.className = "wall-lit-date";
         c.el.appendChild(c.dateEl);
       }
-      c.dateEl.textContent = formatDay(c.litDay);
+      stamp(c.dateEl, c);
     } else if (c.dateEl) {
       c.dateEl.remove();
       c.dateEl = null;
     }
-  }
-
-  function loadThumb(c) {
-    c.seenAt = performance.now();
-    if (c.src) return;
-    c.src = true;
-    c.imgEl.src = DATA.base + c.thumb;
   }
 
   function showCard(c) {
@@ -237,8 +335,15 @@
     c.shown = true;
     applyZ(c);
     if (c.posDirty) applyTransform(c);
-    loadThumb(c);
-    c.el.style.visibility = "visible";
+    var img = c.imgEl;
+    if (!img.hasAttribute("src")) {
+      img.onload = function () {
+        if (c.imgEl === img && c.shown) c.el.style.visibility = "visible";
+      };
+      img.src = DATA.base + c.thumb;
+    } else if (img.complete && img.naturalWidth) {
+      c.el.style.visibility = "visible";
+    }
   }
 
   function hideCard(c) {
@@ -253,18 +358,6 @@
     hover = c;
     if (c && c.el) c.el.classList.add("is-hover");
     if (HIT) HIT.style.cursor = c ? "pointer" : "";
-  }
-
-  /* 长时间不在表面的卡释放图片，避免 777 张纹理常驻内存 */
-  function sweepThumbs() {
-    var now = performance.now();
-    for (var i = 0; i < CARDS.length; i++) {
-      var c = CARDS[i];
-      if (c.src && !c.shown && now - (c.seenAt || 0) > 12000) {
-        c.src = false;
-        c.imgEl.removeAttribute("src");
-      }
-    }
   }
 
   /* =================================================== */
@@ -299,7 +392,7 @@
   }
 
   /* =================================================== */
-  /* 遮挡剔除：静止卡片进网格，采样找出露在表面的卡            */
+  /* 空间网格：定位指针下最上层的卡            */
   /* =================================================== */
 
   function buildGrid() {
@@ -327,105 +420,35 @@
 
   var gridAt = 0;
 
-  function topAt(x, y) {
+  function topAt(x, y, visibleOnly) {
     if (x < 0 || y < 0 || x >= W || y >= H) return null;
     var list = GRID[Math.floor(y / GRID_S) * GRID_C + Math.floor(x / GRID_S)];
     if (!list) return null;
     for (var i = 0; i < list.length; i++) {
+      if (visibleOnly && list[i].el.style.visibility !== "visible") continue;
       if (pointInCard(list[i], x, y)) return list[i];
     }
     return null;
   }
 
-  /* 网格可能落后于运动中的卡几帧：运动中的卡单独再查一遍 */
   function hitTest(x, y) {
-    if (surfaceDirty || MOVING.length) computeSurface();
-    var best = topAt(x, y);
-    for (var i = 0; i < MOVING.length; i++) {
-      var m = MOVING[i];
-      if (m.out) continue;
-      if ((!best || m.z > best.z) && pointInCard(m, x, y)) best = m;
-    }
-    return best;
+    if (surfaceDirty) computeSurface();
+    else if (MOVING.length) buildGrid();
+    return topAt(x, y, true);
   }
 
-  /* 沿卡片四边（略向内收）取 16 个点，任一点上它是最上面那张就算可见 */
-  var EDGE_PTS = (function () {
-    var pts = [], f = [-0.47, -0.16, 0.16, 0.47];
-    for (var k = 0; k < 4; k++) {
-      pts.push([f[k], -0.47], [f[k], 0.47], [-0.47, f[k]], [0.47, f[k]]);
-    }
-    return pts;
-  })();
-
-  function edgeVisible(c) {
-    for (var k = 0; k < EDGE_PTS.length; k++) {
-      var lx = EDGE_PTS[k][0] * CARD_W, ly = EDGE_PTS[k][1] * CARD_H;
-      var x = c.x + lx * c.cos - ly * c.sin;
-      var y = c.y + lx * c.sin + ly * c.cos;
-      if (topAt(x, y) === c) return true;
-    }
-    return false;
-  }
-
-  /* 显示集合：网格采样找出每个采样点最上面的卡。
-     · 被完全盖住的卡隐藏，若还在运动就让它停下（不再耗渲染）；
-     · 拖动时把被拖卡下方的十几张卡也显示出来，移开时不会露出空洞；
-     · 只改有变化的节点。运动中最多每 ~50 ms 重算一次。 */
+  /* 只处理当前批次，避免每次移动都逐点扫描整个屏幕。 */
   function computeSurface() {
     surfaceDirty = false;
     STATS.surfaces++;
     buildGrid();
-    var mark = ++surfaceMark;
-    /* 运动中粗采样（快）；全部停稳后细采样一次，把只露一条细边的卡也找全 */
-    var idle = !MOVING.length && !drag;
-    var step = idle ? clamp(CARD_W * 0.05, 6, 9) : clamp(CARD_W * 0.16, 14, 26);
-    var list = [], i, c;
-    for (var y = step * 0.5; y < H; y += step) {
-      for (var x = step * 0.5; x < W; x += step) {
-        c = topAt(x, y);
-        if (c && c.mark !== mark) {
-          c.mark = mark;
-          list.push(c);
-        }
-      }
+    DRAW.length = 0;
+    for (var i = 0; i < ORDER.length; i++) {
+      var c = ORDER[i];
+      if (c.out) continue;
+      showCard(c);
+      DRAW.push(c);
     }
-    if (drag && drag.type === "card") {
-      var d = drag.c, under = 0;
-      if (d.mark !== mark) { d.mark = mark; list.push(d); }
-      var gx0 = Math.max(0, Math.floor((d.x - d.hw * 1.3) / GRID_S)), gx1 = Math.min(GRID_C - 1, Math.floor((d.x + d.hw * 1.3) / GRID_S));
-      var gy0 = Math.max(0, Math.floor((d.y - d.hh * 1.3) / GRID_S)), gy1 = Math.min(GRID_R - 1, Math.floor((d.y + d.hh * 1.3) / GRID_S));
-      for (var gy = gy0; gy <= gy1 && under < 14; gy++) {
-        for (var gx = gx0; gx <= gx1 && under < 14; gx++) {
-          var cell = GRID[gy * GRID_C + gx];
-          for (var k = 0; k < cell.length && under < 14; k++) {
-            var o = cell[k];
-            if (o.mark === mark || o.z >= d.z) continue;
-            o.mark = mark;
-            list.push(o);
-            under++;
-          }
-        }
-      }
-    }
-    /* 之前显示着的卡：再沿四边检查一圈。只露出一条细边的卡也保留，
-       不然下面的卡会「冒」到它上面，看起来层叠错乱 */
-    for (i = 0; i < DRAW.length; i++) {
-      c = DRAW[i];
-      if (c.mark !== mark && !c.out && edgeVisible(c)) {
-        c.mark = mark;
-        list.push(c);
-      }
-    }
-    for (i = 0; i < DRAW.length; i++) {
-      c = DRAW[i];
-      if (c.mark !== mark) {
-        hideCard(c);
-        if (c.moving) settle(c);
-      }
-    }
-    for (i = 0; i < list.length; i++) showCard(list[i]);
-    DRAW = list;
   }
 
   /* =================================================== */
@@ -502,14 +525,13 @@
     return MOVING.length > 0;
   }
 
-  /* 推开附近的卡。只推「这次拖动开始时就露在表面」的卡：
-     被推开后才露出来的下层卡不再被推，所以拖动不会像犁一样把整叠卡清空 */
+  /* 拨动上层时保留底层覆盖，底层卡也可直接抓起。 */
   function pushNear(c, dx, dy) {
     if (Math.abs(dx) + Math.abs(dy) < 0.6) return;
     var radius = CARD_W * 1.25, r2 = radius * radius;
     for (var i = 0; i < DRAW.length; i++) {
       var o = DRAW[i];
-      if (o === c || o.out || o.g !== GESTURE) continue;
+      if (o === c || o.out || o.baseLayer) continue;
       var ddx = o.x - c.x, ddy = o.y - c.y;
       var d2 = ddx * ddx + ddy * ddy;
       if (d2 > r2 || d2 < 1) continue;
@@ -526,7 +548,7 @@
     var radius = CARD_W * 1.1, r2 = radius * radius;
     for (var i = 0; i < DRAW.length; i++) {
       var o = DRAW[i];
-      if (o.out || o.g !== GESTURE) continue;
+      if (o.out || o.baseLayer) continue;
       var ddx = o.x - x, ddy = o.y - y;
       var d2 = ddx * ddx + ddy * ddy;
       if (d2 > r2 || d2 < 1) continue;
@@ -543,7 +565,6 @@
   /* 填补空白：周围的卡缓慢扩散到露出背景的地方               */
   /* =================================================== */
 
-  var GESTURE = 0;
   var DRIFT_EASE = 0.035;       /* 每帧走剩余距离的 3.5%：约 1.5 s 到位 */
   var DRIFT_MAX = 18;           /* 同时漂移的卡数上限 */
   var gapTimer = 0, gapStall = 0, gapLast = Infinity;
@@ -613,38 +634,69 @@
   /* 布局 / Shuffle                                         */
   /* =================================================== */
 
-  function randomize(c) {
-    c.x = CARD_W * 0.3 + Math.random() * Math.max(1, W - CARD_W * 0.6);
-    c.y = CARD_H * 0.3 + Math.random() * Math.max(1, H - CARD_H * 0.6);
-    c.rot = (Math.random() * 2 - 1) * 19;
-    c.vx = c.vy = c.vr = 0;
-    geom(c);
+  /* 底层小角度错位铺满，上层自由旋转。仅对本轮抽到的卡做布局和碰撞。 */
+  var dealtW = 0, dealtH = 0;
+  function needsLayout() {
+    return !dealtW || !dealtH || Math.abs(W / dealtW - 1) > 0.15 || Math.abs(H / dealtH - 1) > 0.2;
   }
 
-  function restack() {
-    /* 随机且互不相同的 z */
-    var zs = CARDS.map(function (_, i) { return i + 1; });
-    for (var i = zs.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = zs[i]; zs[i] = zs[j]; zs[j] = t;
+  function deal(reshuffle) {
+    if (!W || !H || !CARDS.length) return;
+    dealtW = W; dealtH = H;
+    var cols = Math.ceil(W / (CARD_W * 0.86));
+    var rows = Math.ceil(H / (CARD_H * 0.86));
+    var base = cols * rows;
+    var count = Math.min(CARDS.length, base + Math.ceil(W * H / (CARD_W * CARD_H)));
+    var pool = reshuffle ? CARDS.slice() : ORDER.concat(CARDS.filter(function (c) { return !c.el; }));
+    var keep = reshuffle ? 0 : Math.min(count, ORDER.length);
+    setHover(null);
+    MOVING.slice().forEach(settle);
+    ORDER.slice(keep).forEach(function (c) {
+      c.el.remove();
+      c.el = c.imgEl = c.dateEl = null;
+      c.shown = false;
+      c.zw = -1;
+    });
+    DRAW = [];
+    var frag = document.createDocumentFragment();
+    for (var i = keep; i < count; i++) {
+      var j = i + Math.floor(Math.random() * (pool.length - i));
+      var c = pool[j];
+      pool[j] = pool[i];
+      pool[i] = c;
+      frag.appendChild(makeEl(c));
+      if (isLit(c)) applyLit(c);
     }
-    CARDS.forEach(function (c, k) { c.z = zs[k]; });
-    TOP_Z = CARDS.length;
-    ORDER = CARDS.slice().sort(function (a, b) { return b.z - a.z; });
-    DRAW.forEach(applyZ);
+    LAYER.appendChild(frag);
+    ORDER = pool.slice(0, count);
+    TOP_Z = count;
+    ORDER.forEach(function (c, i) {
+      var k = count - 1 - i;
+      c.baseLayer = k < base;
+      if (c.baseLayer) {
+        c.x = (k % cols + 0.5 + (Math.random() - 0.5) * 0.07) * W / cols;
+        c.y = (Math.floor(k / cols) + 0.5 + (Math.random() - 0.5) * 0.07) * H / rows;
+        c.rot = (Math.random() - 0.5) * 8;
+      } else {
+        c.x = CARD_W * 0.3 + Math.random() * Math.max(1, W - CARD_W * 0.6);
+        c.y = CARD_H * 0.3 + Math.random() * Math.max(1, H - CARD_H * 0.6);
+        c.rot = (Math.random() - 0.5) * 38;
+      }
+      c.z = k + 1;
+      geom(c);
+      if (c.shown) applyZ(c);
+    });
+    surfaceDirty = true;
+    invalidate();
   }
 
   function shuffle() {
-    if (!CARDS.length) return;
+    if (!CARDS.length || drag) return;
     if (active) closeModal(true);
     LAYER.style.transition = "opacity .12s ease";
     LAYER.style.opacity = ".3";
     later(function () {
-      MOVING.slice().forEach(settle);
-      CARDS.forEach(randomize);
-      restack();
-      surfaceDirty = true;
-      invalidate();
+      if (!drag && !active) deal(true);
       LAYER.style.opacity = "1";
       scheduleGapFill(1500);
     }, 110);
@@ -656,14 +708,14 @@
     H = STAGE.clientHeight;
     if (!W || !H) return;
     sizeCards();
-    if (oldW && oldH) {
-      CARDS.forEach(function (c) {
+    if (!drag && !active && (!oldW || !oldH || needsLayout())) {
+      deal(false);
+    } else if (oldW && oldH) {
+      ORDER.forEach(function (c) {
         c.x *= W / oldW;
         c.y *= H / oldH;
         geom(c);
       });
-    } else {
-      CARDS.forEach(randomize);
     }
     surfaceDirty = true;
     invalidate();
@@ -683,17 +735,18 @@
     if (figure) figure.classList.toggle("is-lit", lit);
     if (chip) {
       chip.hidden = !lit;
-      if (lit) chip.textContent = "已点亮 · " + formatDay(c.litDay);
+      chip.classList.remove("is-fresh");
+      if (lit) stamp(chip, c);
     }
     if (light) {
       if (lit) {
-        light.textContent = "已点亮 · " + formatDay(c.litDay);
+        light.textContent = tr("已点亮 · ", "Lit · ") + formatDay(c.litDay);
         light.disabled = true;
       } else if (countToday() >= 5) {
-        light.textContent = "今日 5 张已满";
+        light.textContent = tr("今日 5 张已满", "5 / 5 today");
         light.disabled = true;
       } else {
-        light.textContent = "点亮这张卡片";
+        light.textContent = tr("点亮这张卡片", "Light up");
         light.disabled = false;
       }
     }
@@ -702,11 +755,11 @@
   function lightCard(c) {
     if (!c) return;
     if (isLit(c)) {
-      toast("这张卡片已于 " + formatDay(c.litDay) + " 点亮");
+      toast(tr("这张卡片已于 " + formatDay(c.litDay) + " 点亮", "Lit on " + formatDay(c.litDay)));
       return;
     }
     if (countToday() >= 5) {
-      toast("今天已经点亮 5 张卡片，明天再来");
+      toast(tr("今天已经点亮 5 张卡片，明天再来", "Daily limit reached. Come back tomorrow."));
       return;
     }
     c.litDay = todayDay();
@@ -715,8 +768,9 @@
     writeCookie();
     refreshHUD();
     updateModal();
+    $("#wall-lit-chip").classList.add("is-fresh");
     invalidate();
-    toast("已点亮 · " + formatDay(c.litDay));
+    toast(tr("已点亮 · ", "Lit · ") + formatDay(c.litDay));
   }
 
   function cardPng(c) {
@@ -751,32 +805,32 @@
   }
 
   function saveCard(c) {
-    var filename = "kelesss-chem-" + String(c.i + 1).padStart(3, "0") + ".png";
+    var filename = "kelesss-chem-" + String(c.i + 1).padStart(3, "0") + tr(".png", "-en.png");
     cardPng(c).then(function (blob) {
       var file = null;
       try { file = new File([blob], filename, { type: "image/png" }); } catch (e) {}
       if (isCoarse && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        return navigator.share({ files: [file], title: c.data.name_zh }).catch(function () {
+        return navigator.share({ files: [file], title: cardName(c) }).catch(function () {
           downloadBlob(blob, filename);
-          toast("卡片已保存");
+          toast(tr("卡片已保存", "Card saved"));
         });
       }
       downloadBlob(blob, filename);
-      toast("卡片已保存");
+      toast(tr("卡片已保存", "Card saved"));
     }).catch(function () {
-      toast("保存失败，请稍后重试");
+      toast(tr("保存失败，请稍后重试", "Could not save. Try again later."));
     });
   }
 
   function copyCard(c) {
     if (!navigator.clipboard || !window.ClipboardItem) {
-      toast("当前浏览器不支持剪贴板，请使用保存");
+      toast(tr("当前浏览器不支持剪贴板，请使用保存", "Clipboard unavailable. Try saving the card."));
       return;
     }
     navigator.clipboard.write([new ClipboardItem({ "image/png": cardPng(c) })]).then(function () {
-      toast("已复制到剪贴板");
+      toast(tr("已复制到剪贴板", "Copied to clipboard"));
     }).catch(function () {
-      toast("复制失败，请使用保存");
+      toast(tr("复制失败，请使用保存", "Could not copy. Try saving the card."));
     });
   }
 
@@ -786,8 +840,8 @@
 
   var FLY = null;          /* 进行中的 Web Animation */
   var TILT = { tx: 0, ty: 0, cx: 0, cy: 0, raf: 0, on: false, dragId: null, gyro: false };
-  var MAX_TILT = 10;       /* 与首页插画一致 */
-  var TILT_SHIFT = 8;
+  var MAX_TILT = 5;
+  var TILT_SHIFT = 4;
   var gyroBase = null, gyroLast = null;
 
   /* 放大后的卡片尺寸：不超过 512 × 683，也不超过视口 */
@@ -907,10 +961,6 @@
     el.style.transform =
       "rotateX(" + (-cy * MAX_TILT).toFixed(2) + "deg) rotateY(" + (cx * MAX_TILT).toFixed(2) + "deg)" +
       " translate3d(" + (cx * TILT_SHIFT).toFixed(2) + "px," + (cy * TILT_SHIFT).toFixed(2) + "px,0)";
-    var mag = Math.min(1, Math.sqrt(cx * cx + cy * cy));
-    el.style.setProperty("--gx", (50 + cx * 55).toFixed(1) + "%");
-    el.style.setProperty("--gy", (50 + cy * 55).toFixed(1) + "%");
-    el.style.setProperty("--ga", (0.12 + mag * 0.5).toFixed(3));
   }
 
   function tiltTick() {
@@ -947,7 +997,6 @@
       var el = $("#wall-tilt");
       if (el) {
         el.style.transform = "";
-        el.style.removeProperty("--ga");
       }
     }
   }
@@ -990,40 +1039,15 @@
     if (!modal || !img || !c) return;
     if (active) closeModal(true);
     active = c;
-    var name = $("#wall-modal-name");
-    var info = $("#wall-modal-info");
-    /* 原图在按下时就开始预载（preloadFull）；已经解码好就直接用，
-       否则先用缩略图飞，落定后再换，避免动画中途重新光栅化 */
-    var pre = preloadFull(c);
-    img.alt = c.data.name_zh + " 化学卡片";
-    if (pre.ready) {
-      img.src = pre.img.src;
-    } else {
-      img.src = DATA.base + c.thumb;
-      pre.promise.then(function () {
-        if (active !== c) return;
-        if (FLY) pendingSrc = pre.img.src;
-        else img.src = pre.img.src;
-      }).catch(function () {});
-    }
-    if (name) name.textContent = c.data.name_zh;
-    if (info) {
-      var bits = [c.data.category_zh];
-      if (c.data.formula) bits.push(c.data.formula);
-      if (c.data.cas && c.data.cas !== "—") bits.push("CAS " + c.data.cas);
-      info.textContent = bits.join(" · ");
-    }
-    updateModal();
+    displayCard(c);
     var copy = $("#wall-copy");
     if (copy) copy.style.display = (isCoarse || window.innerWidth <= 700) ? "none" : "grid";
     fitModal();
     modal.classList.remove("is-leaving");
     var bar0 = $(".wall-modal__bar");
-    if (bar0 && !reduceMotion) bar0.classList.add("is-hidden");   /* 卡片落定后再出现 */
+    if (bar0 && !reduceMotion) bar0.classList.add("is-hidden");
     modal.hidden = false;
-    /* 墙上留出空位：这张卡被「抽走」，下面的卡露出来 */
     c.out = true;
-    /* 放大期间墙面完全静止，把 GPU / 主线程都留给三维动画 */
     if (gapTimer) { clearTimeout(gapTimer); gapTimer = 0; }
     MOVING.slice().forEach(settle);
     setHover(null);
@@ -1031,6 +1055,47 @@
     surfaceDirty = true;
     invalidate();
     flyIn(c);
+  }
+
+  function displayCard(c) {
+    var img = $("#wall-modal-img");
+    var name = $("#wall-modal-name");
+    var info = $("#wall-modal-info");
+    /* 确认打开详情后才加载原图；已经解码好就直接用，
+       否则先用缩略图飞，落定后再换，避免动画中途重新光栅化 */
+    var pre = preloadFull(c);
+    img.alt = cardName(c) + tr(" 化学卡片", " chemical card");
+    if (pre.ready) {
+      img.src = pre.img.src;
+    } else {
+      img.src = DATA.base + c.thumb;
+      pre.promise.then(function () {
+        if (active !== c || pre !== fullCache) return;
+        if (FLY) pendingSrc = pre.img.src;
+        else img.src = pre.img.src;
+      }).catch(function () {});
+    }
+    if (name) name.textContent = cardName(c);
+    var credit = $("#wall-credit");
+    if (credit) {
+      credit.hidden = !c.data.wikiRevision;
+      var source = $("#wall-source");
+      if (c.data.wikiRevision) {
+        var lang = c.data.wikiLang === "en" ? "en" : "zh";
+        source.href = "https://" + lang + ".wikipedia.org/w/index.php?oldid=" + c.data.wikiRevision;
+        source.textContent = lang === "en" ? "Wikipedia ↗" : "维基百科 ↗";
+      } else {
+        source.removeAttribute("href");
+      }
+    }
+    if (info) {
+      var bits = [english ? c.data.category_en : c.data.category_zh];
+      if (c.data.diagram === "topology") bits.push(tr("拓扑示意图", "Topology diagram"));
+      else if (c.data.formula) bits.push(c.data.formula);
+      if (c.data.cas && c.data.cas !== "—") bits.push("CAS " + c.data.cas);
+      info.textContent = bits.join(" · ");
+    }
+    updateModal();
   }
 
   function closeModal(instant) {
@@ -1048,6 +1113,7 @@
       scheduleGapFill(1200);
       invalidate();
       if (active === c) active = null;
+      if (needsLayout()) deal(false);
     };
     if (instant === true) {
       stopTilt(true);
@@ -1076,11 +1142,8 @@
     APP.classList.add("is-dragging");
     try { HIT.setPointerCapture(e.pointerId); } catch (err) {}
     setHover(null);
-    /* 记下这次手势开始时露在表面的卡：只有它们会被推开 */
-    GESTURE++;
-    for (var i = 0; i < DRAW.length; i++) DRAW[i].g = GESTURE;
     if (c) {
-      preloadFull(c);                    /* 可能是一次点击：原图先开始下载解码 */
+      c.baseLayer = false;
       raise(c);
       setMoving(c);
       c.drifting = false;
@@ -1141,6 +1204,7 @@
         settle(c);
       }
     }
+    if (!active && needsLayout()) deal(false);
     if (!active) scheduleGapFill(900);     /* 松手后，周围的卡慢慢补上被拖开的空白 */
     invalidate();
   }
@@ -1166,7 +1230,7 @@
       on(window, "deviceorientation", onOrientation, { passive: true });
       var b = $("#wall-motion");
       if (b) b.hidden = true;
-      toast("体感已开启：摇一摇 shuffle，放大后倾斜手机");
+      toast(tr("体感已开启：摇一摇 shuffle，放大后倾斜手机", "Shake to shuffle. Tilt to rotate a card."));
     }
     var asks = [];
     if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
@@ -1177,11 +1241,14 @@
     }
     Promise.all(asks).then(function (states) {
       if (states.every(function (s) { return s === "granted"; })) start();
-      else toast("没有获得运动传感器权限");
-    }).catch(function () { toast("无法开启体感"); });
+      else toast(tr("没有获得运动传感器权限", "Motion permission denied"));
+    }).catch(function () { toast(tr("无法开启体感", "Motion unavailable")); });
   }
 
   function bindUI() {
+    APP.querySelectorAll(".wall-language").forEach(function (btn) {
+      on(btn, "click", switchDeck);
+    });
     var shuffleBtn = $("#wall-shuffle");
     if (shuffleBtn) on(shuffleBtn, "click", shuffle);
     var motionBtn = $("#wall-motion");
@@ -1258,33 +1325,28 @@
         on(window, "deviceorientation", onOrientation, { passive: true });
       }
     }
-    var sweep = window.setInterval(sweepThumbs, 5000);
-    cleanups.push(function () { clearInterval(sweep); });
   }
 
   function buildCards() {
+    var count = APP.querySelector(".wall-title b");
+    if (count) count.textContent = String(DATA.cards.length);
     litDays = readCookie(DATA.cards.length) || new Array(DATA.cards.length).fill(null);
-    var frag = document.createDocumentFragment();
     DATA.cards.forEach(function (d, i) {
       var c = {
-        i: i, data: d, full: d.img, thumb: d.thumb || d.img,
+        i: i,
         x: 0, y: 0, rot: 0, vx: 0, vy: 0, vr: 0, z: 0, zw: -1,
         cos: 1, sin: 0, hw: 0, hh: 0, posDirty: true,
-        el: null, imgEl: null, dateEl: null, src: false, seenAt: 0, mark: 0,
+        el: null, imgEl: null, dateEl: null, baseLayer: false,
         shown: false, moving: false, out: false, litDay: litDays[i]
       };
-      frag.appendChild(makeEl(c));
-      if (isLit(c)) applyLit(c);
+      setArtwork(c, d);
       CARDS.push(c);
     });
-    LAYER.appendChild(frag);          /* 一次性插入，之后不再改动 DOM 结构 */
-    CARDS.forEach(randomize);
-    restack();
-    surfaceDirty = true;
+    deal(true);
     refreshHUD();
     invalidate();
     scheduleGapFill(1500);
-    if (CARDS.some(isLit)) toast("已恢复点亮记录");
+    if (CARDS.some(isLit)) toast(tr("已恢复点亮记录", "Collection restored"));
   }
 
   function init(appEl) {
@@ -1300,17 +1362,14 @@
     W = STAGE.clientWidth;
     H = STAGE.clientHeight;
     sizeCards();
-    var base = appEl.getAttribute("data-base") || "../../assets/chem-cards/wall/";
+    var requested = new URLSearchParams(window.location.search).get("cards");
+    english = requested ? requested === "en" : document.documentElement.dataset.lang === "en";
+    displayLanguage();
     var token = ++fetchToken;
-    fetch(new URL(base + "cards.json", window.location.href).href, { cache: "force-cache" })
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
+    loadDeck(deckBase(), english)
       .then(function (json) {
         if (token !== fetchToken || !document.body.contains(appEl)) return;
         DATA = json;
-        DATA.base = new URL(base, window.location.href).href;
         var meta = json.meta || {};
         if (meta.card_w && meta.card_h) CARD_RATIO = meta.card_h / meta.card_w;
         /* 页面刚出现时舞台可能还没尺寸（隐藏标签页 / 过渡中），这里再量一次 */
@@ -1322,12 +1381,14 @@
       })
       .catch(function (err) {
         console.error("[chem-wall]", err);
-        toast("卡片数据加载失败");
+        toast(tr("卡片数据加载失败", "Could not load cards"));
       });
   }
 
   function destroy() {
     fetchToken++;
+    fullCache = { i: -1 };
+    pendingSrc = null;
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
     lastFrame = 0;
@@ -1380,10 +1441,10 @@
     },
     active: function () { return active ? active.i : null; },
     surfaceMs: function () { var t = performance.now(); computeSurface(); return +(performance.now() - t).toFixed(2); },
-    /* 调试：采样比较「实际显示的最上层卡」与「全部 777 张里真正的最上层卡」 */
+    /* 调试：采样比较「实际显示的最上层卡」与「本轮卡片里真正的最上层卡」 */
     audit: function (step) {
       step = step || 12;
-      var all = CARDS.filter(function (c) { return !c.out; }).sort(function (a, b) { return b.z - a.z; });
+      var all = ORDER.filter(function (c) { return !c.out; }).sort(function (a, b) { return b.z - a.z; });
       var n = 0, wrong = 0, holes = 0, trueHoles = 0;
       for (var y = step / 2; y < H; y += step) {
         for (var x = step / 2; x < W; x += step) {
@@ -1405,6 +1466,7 @@
     state: function () {
       return {
         cards: CARDS.length,
+        dealt: ORDER.length,
         shown: DRAW.length,
         moving: MOVING.length,
         drifting: MOVING.filter(function (c) { return c.drifting; }).length,

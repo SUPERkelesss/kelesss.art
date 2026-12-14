@@ -17,7 +17,7 @@ comments: false
 
 <div class="home__links" markdown>
 
-[:material-script-text-outline: 我的研究](research/index.md){: .home__btn .home__btn--solid } [:material-clock-outline: 最近更新](changelog.md){: .home__btn .home__btn--solid } [:material-ghost-outline: 关于我](about.md){: .home__btn .home__btn--ghost } [:material-send-outline: 我要投稿](commit.md){: .home__btn .home__btn--ghost }
+[:material-script-text-outline: 我的研究](research/index.md){: .home__btn .home__btn--solid } [:material-clock-outline: 最近更新](changelog.md){: .home__btn .home__btn--solid } [:material-ghost-outline: 关于我](about.md){: .home__btn .home__btn--ghost } [:material-cards-outline: 卡片墙](wall.md){: .home__btn .home__btn--ghost }
 
 </div>
 
@@ -34,3 +34,5 @@ comments: false
 </div>
 
 </div>
+
+<a class="home-wall-entry" href="wall.html" hidden aria-label="进入化学卡片墙"></a>

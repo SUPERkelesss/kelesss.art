@@ -7,13 +7,13 @@ nav:
     - 关于我: about.md
     - 最近更新: changelog.md
     - 我要投稿: commit.md
+    - 卡片墙: wall.md
   - 研究:
     - 研究-首页: "research/index.md"
     - 研究线路:
       - 研究线路模板: "research/example.md"
   - 化学:
     - 化学-首页: "chem/index.md"
-    - 卡片墙: "chem/wall.md"
     - 文献阅读:
       - Vol1: "chem/articles/vol1.md"
       - Classical: "chem/articles/Classical.md"

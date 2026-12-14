@@ -67,7 +67,7 @@
   /* ---- 点背景进卡片墙（直接跳转，不做转场） ---- */
   var IGNORE = "a, button, input, textarea, select, label, summary, .md-header, .md-tabs, .md-nav," +
     " .md-footer, .md-search, .md-top, .home__text, .home__art, .home-pages, .home-credit," +
-    " .wall-hud, .wall-help, .wall-modal";
+    " .home-wall-entry, .wall-hud, .wall-help, .wall-modal";
 
   function isWallBackground(target) {
     if (!target || !target.closest) return false;
@@ -80,7 +80,8 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (window.getSelection && String(window.getSelection())) return;
     if (!isWallBackground(e.target)) return;
-    var link = document.querySelector(".home-credit a");
+    /* 目标放在首页 markdown 里（隐藏的 <a>），改地址不用动 JS */
+    var link = document.querySelector(".home-wall-entry");
     if (!link) return;
     e.preventDefault();
     link.click();

@@ -1,5 +1,5 @@
 /* =================================================== */
-/* /chem/wall/ · 可拖动、可点亮的 500 张化学卡片墙            */
+/* /wall.html · 可拖动、可点亮的 888 张化学卡片墙            */
 /* =================================================== */
 
 body:has(.chem-wall-app) {
@@ -29,7 +29,7 @@ body:has(.chem-wall-app) .md-content__inner {
   inset: 0;
   z-index: 40;
   overflow: hidden;
-  background: #0d0d0c;
+  background: linear-gradient(135deg, #3b3b36, #2e2e2a);
   color: #f4f1e7;
   font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -55,7 +55,7 @@ body:has(.chem-wall-app) .md-content__inner {
   cursor: grab;
 }
 
-/* 卡片层：777 个节点启动时一次建好，只显示露在表面的那部分（见 chem-wall-interactive.js） */
+/* 卡片层：根据视口大小分批铺卡，仅加载可见卡片的缩略图（见 chem-wall-interactive.js） */
 .wall-layer {
   position: absolute;
   inset: 0;
@@ -87,7 +87,7 @@ body:has(.chem-wall-app) .md-content__inner {
   pointer-events: none;
   transform-origin: 50% 50%;
   box-sizing: border-box;
-  background: #e4e1d8;
+  background: #f3f0e6;
   /* 不用模糊阴影：几百张卡同时移动时，阴影的光栅化开销最大 */
   border: 1px solid rgba(13, 13, 12, .42);
   contain: layout paint style;
@@ -120,26 +120,42 @@ body:has(.chem-wall-app) .md-content__inner {
   outline-offset: -1px;
 }
 
-.wall-card.is-lit {
-  outline: 2px solid #d8b45a;
-  outline-offset: -1px;
-  border-color: #d8b45a;
-}
-
-/* 左下角：卡片右下角是二维码 */
-.wall-lit-date {
+/* A 版纸卡的编号与分类之间预留日期戳，位置按卡面宽高计算。 */
+.wall-lit-date,
+.wall-lit-chip {
   position: absolute;
-  left: 5%;
-  bottom: 4%;
-  padding: 2px 5px;
-  border: 1px solid rgba(216, 180, 90, .55);
-  background: rgba(13, 13, 12, .82);
-  color: #d8b45a;
-  font-family: "Cascadia Mono", Consolas, monospace;
-  font-size: clamp(6px, calc(var(--cw, 156px) * .05), 9px);
-  line-height: 1.2;
-  letter-spacing: .05em;
+  left: 46.5%;
+  top: 9%;
+  transform: translate(-50%, -50%) rotate(var(--stamp-angle, -5deg));
+  display: grid;
+  place-items: center;
+  width: 23%;
+  height: 4.85%;
+  box-sizing: border-box;
+  border: max(1px, .11em) solid currentColor;
+  border-radius: .1em;
+  color: #a22d22;
+  opacity: .85;
+  font: bold calc(var(--cw, 156px) * .031) / 1 Consolas, monospace;
+  letter-spacing: .035em;
   white-space: nowrap;
+  pointer-events: none;
+}
+.wall-lit-chip {
+  font-size: calc(var(--mw, 420px) * .031);
+  mix-blend-mode: multiply;
+}
+.wall-lit-chip[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .wall-lit-chip.is-fresh {
+    animation: wall-stamp .32s ease-out;
+  }
+}
+@keyframes wall-stamp {
+  0% { opacity: 0; scale: 1.3; }
+  40% { opacity: 1; scale: .95; }
+  70% { scale: 1.025; }
+  100% { opacity: .85; scale: 1; }
 }
 
 /* --------------------------------------------------- */
@@ -225,7 +241,7 @@ body:has(.chem-wall-app) .md-content__inner {
 }
 
 .wall-title b {
-  color: #d8b45a;
+  color: #e7b1a1;
   font-weight: 400;
 }
 
@@ -245,7 +261,7 @@ body:has(.chem-wall-app) .md-content__inner {
 }
 
 .wall-today b {
-  color: #d8b45a;
+  color: #e7b1a1;
   font-weight: 400;
 }
 
@@ -360,6 +376,15 @@ body:has(.chem-wall-app) .md-content__inner {
   max-height: 94dvh;
 }
 
+.wall-modal__panel > .wall-language {
+  position: absolute;
+  left: 0;
+  top: -42px;
+  height: 32px;
+}
+
+.wall-language:disabled { opacity: .6; }
+
 .wall-modal__close {
   position: absolute;
   right: 0;
@@ -389,7 +414,7 @@ body:has(.chem-wall-app) .md-content__inner {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, .55);
+  box-shadow: 2px 5px 8px rgba(0, 0, 0, .20), 6px 22px 36px -12px rgba(0, 0, 0, .5);
 }
 
 .wall-fly.is-flying {
@@ -402,7 +427,7 @@ body:has(.chem-wall-app) .md-content__inner {
   overflow: hidden;
   transform-origin: 50% 50%;
   will-change: transform;
-  background: #eeece5;
+  background: #f3f0e6;
 }
 
 .wall-tilt::after {
@@ -423,43 +448,7 @@ body:has(.chem-wall-app) .md-content__inner {
   pointer-events: none;
 }
 
-/* 光照：亮斑跟着倾斜方向移动，另一侧略暗，浅色卡面上也看得出立体感 */
-.wall-glare {
-  position: absolute;
-  inset: -25%;
-  pointer-events: none;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .12) 22%, rgba(255, 255, 255, 0) 38%,
-    rgba(0, 0, 0, .10) 62%, rgba(0, 0, 0, .26) 100%);
-  opacity: var(--ga, 0);
-  transition: opacity .35s ease;
-}
 
-.wall-modal__figure.is-lit .wall-tilt::after {
-  border: 2px solid #d8b45a;
-  box-shadow: inset 0 0 28px rgba(216, 180, 90, .25);
-}
-
-.wall-modal__figure.is-lit .wall-fly {
-  box-shadow: 0 28px 70px rgba(0, 0, 0, .55), 0 0 0 1px rgba(216, 180, 90, .5), 0 0 60px rgba(216, 180, 90, .22);
-}
-
-.wall-lit-chip {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  padding: 4px 8px;
-  border: 1px solid rgba(216, 180, 90, .65);
-  background: rgba(13, 13, 12, .88);
-  color: #d8b45a;
-  font-family: "Cascadia Mono", Consolas, monospace;
-  font-size: 9px;
-  letter-spacing: .08em;
-}
-
-.wall-lit-chip[hidden] {
-  display: none;
-}
 
 .wall-modal__bar {
   transition: opacity .32s ease, transform .32s ease;
@@ -484,6 +473,17 @@ body:has(.chem-wall-app) .md-content__inner {
   flex-direction: column;
   gap: 3px;
   min-width: 0;
+}
+
+#wall-credit {
+  font-size: 10px;
+  color: #d4c5a1;
+  white-space: nowrap;
+}
+
+#wall-credit a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .wall-modal__meta b {
@@ -515,9 +515,9 @@ body:has(.chem-wall-app) .md-content__inner {
 }
 
 .wall-light {
-  border: 1px solid #d8b45a;
+  border: 1px solid #e7b1a1;
   border-radius: 999px;
-  background: #d8b45a;
+  background: #e7b1a1;
   color: #181510;
   padding: 10px 16px;
   font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
@@ -528,13 +528,13 @@ body:has(.chem-wall-app) .md-content__inner {
 }
 
 .wall-light:hover {
-  background: #e5c674;
+  background: #f2c8ba;
 }
 
 .wall-light[disabled] {
-  border-color: rgba(216, 180, 90, .25);
-  background: rgba(216, 180, 90, .12);
-  color: #7f6d3f;
+  border-color: rgba(232, 172, 151, .25);
+  background: rgba(232, 172, 151, .12);
+  color: #e3c0b4;
   cursor: default;
 }
 

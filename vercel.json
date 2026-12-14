@@ -1,5 +1,8 @@
 {
   "buildCommand": "bash build.sh",
+  "redirects": [
+    { "source": "/chem/wall.html", "destination": "/wall.html", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/sw.js",
