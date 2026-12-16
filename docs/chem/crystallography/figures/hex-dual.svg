@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" width="760" height="346" role="img">
+<title>六方晶系的基面正格和倒格基矢</title>
+<defs>
+  <pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+    <path d="M0 0V4" stroke="#986922" stroke-width="1.35"/>
+  </pattern>
+  <pattern id="fine" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-36)">
+    <path d="M0 0V5" stroke="#263b39" stroke-width=".95"/>
+  </pattern>
+</defs>
+<rect width="760" height="346" fill="#faf6eb"/>
+<g fill="none" stroke-linejoin="round" font-family="Baskerville, Baskerville Old Face, Georgia, Times New Roman, serif" text-anchor="middle">
+<path d="M380.00 26.00L380.00 320.00" stroke="#dac9a4" stroke-width="1" fill="none" />
+<circle cx="170.00" cy="170.00" r="129" stroke="#dac9a4" stroke-width="1" fill="none" />
+<path d="M41.00 170.00L299.00 170.00" stroke="#dac9a4" stroke-width="1.05" fill="none" />
+<path d="M105.50 281.72L234.50 58.28" stroke="#dac9a4" stroke-width="1.05" fill="none" />
+<path d="M234.50 281.72L105.50 58.28" stroke="#dac9a4" stroke-width="1.05" fill="none" />
+<path d="M299.00 170.00L234.50 58.28L105.50 58.28L41.00 170.00L105.50 281.72L234.50 281.72Z" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="299.00" cy="170.00" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<circle cx="234.50" cy="58.28" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<circle cx="105.50" cy="58.28" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<circle cx="41.00" cy="170.00" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<circle cx="105.50" cy="281.72" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<circle cx="234.50" cy="281.72" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<path d="M213.00 170.00A43 43 0 0 0 148.50 132.76" stroke="#263b39" stroke-width="1.7" fill="none" />
+<text x="208.50" y="110.32" fill="#263b39" font-size="26" font-style="normal">120°</text>
+<path d="M170.00 170.00L287.00 170.00" stroke="#263b39" stroke-width="2.5" fill="none" />
+<path d="M299.00 170.00L281.53 174.35L285.00 170.00L281.53 165.65Z" stroke="#263b39" stroke-width="0.8" fill="#263b39" />
+<text x="321.00" y="177.00" fill="#263b39" font-size="30" font-style="italic">a</text>
+<path d="M170.00 170.00L111.50 68.68" stroke="#263b39" stroke-width="2.5" fill="none" />
+<path d="M105.50 58.28L118.00 71.23L112.50 70.41L110.46 75.59Z" stroke="#263b39" stroke-width="0.8" fill="#263b39" />
+<text x="94.50" y="46.23" fill="#263b39" font-size="30" font-style="italic">b</text>
+<circle cx="170.00" cy="170.00" r="4.4" stroke="#263b39" stroke-width="1" fill="#263b39" />
+<circle cx="552.00" cy="189.00" r="129" stroke="#dac9a4" stroke-width="1" fill="none" />
+<path d="M440.28 253.50L663.72 124.50" stroke="#dac9a4" stroke-width="1.05" fill="none" />
+<path d="M552.00 318.00L552.00 60.00" stroke="#dac9a4" stroke-width="1.05" fill="none" />
+<path d="M663.72 253.50L440.28 124.50" stroke="#dac9a4" stroke-width="1.05" fill="none" />
+<path d="M663.72 124.50L552.00 60.00L440.28 124.50L440.28 253.50L552.00 318.00L663.72 253.50Z" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="663.72" cy="124.50" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<circle cx="552.00" cy="60.00" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<circle cx="440.28" cy="124.50" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<circle cx="440.28" cy="253.50" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<circle cx="552.00" cy="318.00" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<circle cx="663.72" cy="253.50" r="3.4" stroke="#c4a66a" stroke-width="1.2" fill="#faf6eb" />
+<path d="M589.24 167.50A43 43 0 0 0 552.00 146.00" stroke="#986922" stroke-width="1.7" fill="none" />
+<text x="590.50" y="129.32" fill="#986922" font-size="26" font-style="normal">60°</text>
+<path d="M552.00 189.00L653.32 130.50" stroke="#986922" stroke-width="2.5" fill="none" />
+<path d="M663.72 124.50L650.77 137.00L651.59 131.50L646.41 129.46Z" stroke="#986922" stroke-width="0.8" fill="#986922" />
+<text x="682.77" y="120.50" fill="#986922" font-size="30" font-style="italic">a*</text>
+<path d="M552.00 189.00L552.00 72.00" stroke="#986922" stroke-width="2.5" fill="none" />
+<path d="M552.00 60.00L556.35 77.47L552.00 74.00L547.65 77.47Z" stroke="#986922" stroke-width="0.8" fill="#986922" />
+<text x="552.00" y="45.00" fill="#986922" font-size="30" font-style="italic">b*</text>
+<circle cx="552.00" cy="189.00" r="4.4" stroke="#986922" stroke-width="1" fill="#986922" />
+</g>
+</svg>

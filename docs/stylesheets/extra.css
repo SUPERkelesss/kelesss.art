@@ -376,3 +376,90 @@ a:hover strong {
 [data-md-color-scheme="default"] .md-content .md-content__inner.md-typeset > h1 {
   background-image: linear-gradient(100deg, #4b2a86 0%, #7e57c2 50%, #b39ddb 100%);
 }
+
+.md-typeset .crystal-models {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: .6rem;
+  margin: 1em 0;
+}
+
+.md-typeset .crystal-models figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.md-typeset .crystal-models img {
+  width: 100%;
+  height: auto;
+  border-radius: .2rem;
+  cursor: zoom-in;
+}
+
+.md-typeset .crystal-models figcaption {
+  margin: .4em auto 0;
+  font-size: .85em;
+  font-style: normal;
+  text-align: center;
+}
+
+.md-typeset .crystal-plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: .7rem;
+  margin: 1.25em auto;
+}
+
+.md-typeset .crystal-plates figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.md-typeset .crystal-plates figure > a {
+  display: grid;
+  place-items: center;
+  height: clamp(10rem, 26vw, 15rem);
+  padding: .45rem;
+  background: white;
+  border-radius: .2rem;
+  cursor: zoom-in;
+}
+
+.md-typeset .crystal-plates figure:only-child > a {
+  height: auto;
+  max-width: 32rem;
+  margin: auto;
+}
+
+.md-typeset .crystal-plates img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.md-typeset .crystal-plates figure:only-child img {
+  height: auto;
+  max-height: 20rem;
+}
+
+.md-typeset .crystal-plates figcaption {
+  margin: .45em auto 0;
+  font-size: .82em;
+  font-style: normal;
+  text-align: center;
+}
+
+.md-typeset .plate-credit {
+  white-space: nowrap;
+}
+
+.md-typeset .crystal-credits li {
+  overflow-wrap: anywhere;
+  font-size: .85em;
+  scroll-margin-top: 6rem;
+}
+
+.md-typeset .crystal-credits li:target {
+  background: var(--md-accent-fg-color--transparent);
+}

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 394" width="760" height="394" role="img">
+<title>从下至上读出 NaCl、ZnS、CaF₂ 的占位层序</title>
+<defs>
+  <pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+    <path d="M0 0V4" stroke="#986922" stroke-width="1.35"/>
+  </pattern>
+  <pattern id="fine" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-36)">
+    <path d="M0 0V5" stroke="#263b39" stroke-width=".95"/>
+  </pattern>
+</defs>
+<rect width="760" height="394" fill="#faf6eb"/>
+<g fill="none" stroke-linejoin="round" font-family="Baskerville, Baskerville Old Face, Georgia, Times New Roman, serif" text-anchor="middle">
+<text x="233.00" y="43.00" fill="#263b39" font-size="29" font-style="normal">NaCl</text>
+<text x="434.00" y="43.00" fill="#263b39" font-size="29" font-style="normal">ZnS</text>
+<text x="635.00" y="43.00" fill="#263b39" font-size="29" font-style="normal">CaF<tspan dy="6" font-size="19">2</tspan></text>
+<text x="44.00" y="42.00" fill="#986922" font-size="25" font-style="italic">z</text>
+<path d="M24.00 61.00L736.00 61.00" stroke="#c4a66a" stroke-width="1.1" fill="none" />
+<path d="M24.00 326.00L736.00 326.00" stroke="#c4a66a" stroke-width="1.1" fill="none" />
+<path d="M128.00 76.00L128.00 310.00" stroke="#dac9a4" stroke-width="1" fill="none" />
+<path d="M333.00 76.00L333.00 310.00" stroke="#dac9a4" stroke-width="1" fill="none" />
+<path d="M535.00 76.00L535.00 310.00" stroke="#dac9a4" stroke-width="1" fill="none" />
+<text x="44.00" y="100.00" fill="#263b39" font-size="28" font-style="normal">1</text>
+<text x="94.00" y="100.00" fill="#263b39" font-size="27" font-style="italic">P</text>
+<path d="M151.00 91.00L271.00 91.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="171.00" cy="91.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="171.00" cy="91.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="211.00" cy="91.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="211.00" cy="91.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="251.00" cy="91.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="251.00" cy="91.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<text x="298.00" y="100.00" fill="#263b39" font-size="26" font-style="normal">Cl</text>
+<path d="M352.00 91.00L472.00 91.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="372.00" cy="91.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="372.00" cy="91.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="412.00" cy="91.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="412.00" cy="91.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="452.00" cy="91.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="452.00" cy="91.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<text x="499.00" y="100.00" fill="#263b39" font-size="26" font-style="normal">S</text>
+<path d="M553.00 91.00L673.00 91.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="573.00" cy="91.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="573.00" cy="91.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="613.00" cy="91.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="613.00" cy="91.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="653.00" cy="91.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="653.00" cy="91.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<text x="700.00" y="100.00" fill="#263b39" font-size="26" font-style="normal">Ca</text>
+<text x="44.00" y="151.00" fill="#263b39" font-size="28" font-style="normal">¾</text>
+<text x="94.00" y="151.00" fill="#986922" font-size="27" font-style="italic">T</text>
+<path d="M151.00 142.00L271.00 142.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="157.67" cy="142.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<circle cx="197.67" cy="142.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<circle cx="237.67" cy="142.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<path d="M352.00 142.00L472.00 142.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="358.67" cy="142.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<circle cx="398.67" cy="142.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<circle cx="438.67" cy="142.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<path d="M553.00 142.00L673.00 142.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="559.67" cy="142.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="559.67" cy="142.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="599.67" cy="142.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="599.67" cy="142.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="639.67" cy="142.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="639.67" cy="142.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<text x="700.00" y="151.00" fill="#986922" font-size="26" font-style="normal">F</text>
+<text x="44.00" y="202.00" fill="#263b39" font-size="28" font-style="normal">½</text>
+<text x="94.00" y="202.00" fill="#986922" font-size="27" font-style="italic">O</text>
+<path d="M151.00 193.00L271.00 193.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="184.33" cy="193.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="184.33" cy="193.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="224.33" cy="193.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="224.33" cy="193.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="264.33" cy="193.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="264.33" cy="193.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<text x="298.00" y="202.00" fill="#986922" font-size="26" font-style="normal">Na</text>
+<path d="M352.00 193.00L472.00 193.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="385.33" cy="193.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<circle cx="425.33" cy="193.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<circle cx="465.33" cy="193.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<path d="M553.00 193.00L673.00 193.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="586.33" cy="193.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<circle cx="626.33" cy="193.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<circle cx="666.33" cy="193.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<text x="44.00" y="253.00" fill="#263b39" font-size="28" font-style="normal">¼</text>
+<text x="94.00" y="253.00" fill="#986922" font-size="27" font-style="italic">T</text>
+<path d="M151.00 244.00L271.00 244.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="171.00" cy="244.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<circle cx="211.00" cy="244.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<circle cx="251.00" cy="244.00" r="4.3" stroke="#ae9c77" stroke-width="1.3" fill="#faf6eb" />
+<path d="M352.00 244.00L472.00 244.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="372.00" cy="244.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="372.00" cy="244.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="412.00" cy="244.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="412.00" cy="244.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="452.00" cy="244.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="452.00" cy="244.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<text x="499.00" y="253.00" fill="#986922" font-size="26" font-style="normal">Zn</text>
+<path d="M553.00 244.00L673.00 244.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="573.00" cy="244.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="573.00" cy="244.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="613.00" cy="244.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="613.00" cy="244.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="653.00" cy="244.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="653.00" cy="244.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<text x="700.00" y="253.00" fill="#986922" font-size="26" font-style="normal">F</text>
+<text x="44.00" y="304.00" fill="#263b39" font-size="28" font-style="normal">0</text>
+<text x="94.00" y="304.00" fill="#263b39" font-size="27" font-style="italic">P</text>
+<path d="M151.00 295.00L271.00 295.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="157.67" cy="295.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="157.67" cy="295.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="197.67" cy="295.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="197.67" cy="295.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="237.67" cy="295.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="237.67" cy="295.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<text x="298.00" y="304.00" fill="#263b39" font-size="26" font-style="normal">Cl</text>
+<path d="M352.00 295.00L472.00 295.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="358.67" cy="295.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="358.67" cy="295.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="398.67" cy="295.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="398.67" cy="295.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="438.67" cy="295.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="438.67" cy="295.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<text x="499.00" y="304.00" fill="#263b39" font-size="26" font-style="normal">S</text>
+<path d="M553.00 295.00L673.00 295.00" stroke="#dac9a4" stroke-width="1.1" fill="none" />
+<circle cx="559.67" cy="295.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="559.67" cy="295.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="599.67" cy="295.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="599.67" cy="295.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<circle cx="639.67" cy="295.00" r="14" stroke="#263b39" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="639.67" cy="295.00" r="12" stroke="#263b39" stroke-width="0" fill="url(#fine)" />
+<text x="700.00" y="304.00" fill="#263b39" font-size="26" font-style="normal">Ca</text>
+<text x="233.00" y="368.00" fill="#263b39" font-size="25" font-style="italic">P O</text>
+<text x="434.00" y="368.00" fill="#263b39" font-size="25" font-style="italic">P T</text>
+<text x="635.00" y="368.00" fill="#263b39" font-size="25" font-style="italic">P T T</text>
+</g>
+</svg>

@@ -1,0 +1,186 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: fig2dev Version 3.2 Patchlevel 5d -->
+<!-- CreationDate: Sat Apr 27 17:30:01 2013 -->
+<!-- Magnification: 1.000 -->
+<svg	xmlns="http://www.w3.org/2000/svg"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	width="7.7in" height="7.7in"
+	viewBox="2070 722 9210 9206">
+<g style="stroke-width:.025in; fill:none">
+<!-- Text -->
+<text xml:space="preserve" x="6375" y="7050" fill="#000000"  font-family="Times" font-style="normal" font-weight="normal" font-size="384" text-anchor="start">F</text>
+<!-- Text -->
+<text xml:space="preserve" x="6675" y="7125" fill="#000000"  font-family="Times" font-style="normal" font-weight="normal" font-size="288" text-anchor="start">PH</text>
+<!-- Text -->
+<text xml:space="preserve" x="6750" y="6825" fill="#000000"  font-family="Times" font-style="normal" font-weight="normal" font-size="288" text-anchor="start">-</text>
+<!-- Circle -->
+<circle cx="6675" cy="5325" r="4597"
+ style="stroke:#8f0000;stroke-width:7;"/>
+<!-- Circle -->
+<circle cx="6638" cy="5288" r="3152"
+ style="stroke:#8f0000;stroke-width:30;"/>
+<!-- Circle -->
+<circle cx="6638" cy="5288" r="3873"
+ style="stroke:#000000;stroke-width:15;"/>
+<!-- Line -->
+<polyline points="6638,5288
+9195,3581
+" style="stroke:#00008f;stroke-width:30;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 6638 5288 - 9273 3530-->
+<polyline points="9004 3812
+9245 3548
+8908 3668
+" style="stroke:#00008f;stroke-width:15;stroke-miterlimit:8;
+"/>
+<!-- Line -->
+<polyline points="8370,1824
+7547,2235
+" style="stroke:#ff0000;stroke-width:30;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 8370 1824 - 7463 2277-->
+<polyline points="7764 2030
+7493 2262
+7841 2184
+" style="stroke:#ff0000;stroke-width:15;stroke-miterlimit:8;
+"/>
+<!-- Line -->
+<polyline points="6638,5288
+9222,7011
+" style="stroke:#00008f;stroke-width:7;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 6638 5288 - 9248 7028-->
+<polyline points="8883 6889
+9220 7010
+8979 6746
+" style="stroke:#00008f;stroke-width:15;stroke-miterlimit:8;
+"/>
+<!-- Line -->
+<polyline points="9236,7020
+8376,8736
+" style="stroke:#0000ff;stroke-width:7;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 9236 7020 - 8363 8764-->
+<polyline points="8455 8385
+8378 8734
+8610 8462
+" style="stroke:#0000ff;stroke-width:15;stroke-miterlimit:8;
+"/>
+<!-- Line -->
+<polyline points="9236,3555
+8391,1867
+" style="stroke:#0000ff;stroke-width:30;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 9236 3555 - 8349 1783-->
+<polyline points="8596 2084
+8364 1813
+8441 2161
+" style="stroke:#0000ff;stroke-width:15;stroke-miterlimit:8;
+"/>
+<!-- Line -->
+<polyline points="8370,8751
+9221,9177
+" style="stroke:#ff0000;stroke-width:7;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 8370 8751 - 9249 9190-->
+<polyline points="8870 9097
+9219 9175
+8947 8943
+" style="stroke:#ff0000;stroke-width:15;stroke-miterlimit:8;
+"/>
+<!-- Line -->
+<polyline points="6638,5288
+7490,2304
+" style="stroke:#8f0000;stroke-width:30;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 6638 5288 - 7516 2213-->
+<polyline points="7494 2601
+7507 2245
+7328 2554
+" style="stroke:#8f0000;stroke-width:15;stroke-miterlimit:8;
+"/>
+<!-- Line -->
+<polyline points="6638,5288
+8348,1867
+" style="stroke:#000000;stroke-width:30;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 6638 5288 - 8390 1783-->
+<polyline points="8297 2161
+8375 1813
+8142 2084
+" style="stroke:#000000;stroke-width:15;stroke-miterlimit:8;
+"/>
+<!-- Line -->
+<polyline points="6638,5288
+8363,8736
+" style="stroke:#000000;stroke-width:7;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 6638 5288 - 8376 8764-->
+<polyline points="8128 8462
+8361 8734
+8283 8385
+" style="stroke:#000000;stroke-width:15;stroke-miterlimit:8;
+"/>
+<!-- Line -->
+<polyline points="6638,5288
+9227,9170
+" style="stroke:#8f0000;stroke-width:7;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 6638 5288 - 9244 9196-->
+<polyline points="8971 8941
+9235 9182
+9114 8845
+" style="stroke:#8f0000;stroke-width:7;stroke-miterlimit:8;
+"/>
+<!-- Text -->
+<text xml:space="preserve" x="9150" y="7725" fill="#0000ff"  font-family="Times" font-style="normal" font-weight="normal" font-size="384" text-anchor="start">F</text>
+<!-- Text -->
+<text xml:space="preserve" x="7950" y="4875" fill="#00008f"  font-family="Times" font-style="normal" font-weight="normal" font-size="384" text-anchor="start">F</text>
+<!-- Text -->
+<text xml:space="preserve" x="7875" y="6000" fill="#00008f"  font-family="Times" font-style="normal" font-weight="normal" font-size="384" text-anchor="start">F</text>
+<!-- Text -->
+<text xml:space="preserve" x="7950" y="7050" fill="#8f0000"  font-family="Times" font-style="normal" font-weight="normal" font-size="384" text-anchor="start">F</text>
+<!-- Text -->
+<text xml:space="preserve" x="9300" y="2850" fill="#0000ff"  font-family="Times" font-style="normal" font-weight="normal" font-size="264" text-anchor="start">H</text>
+<!-- Text -->
+<text xml:space="preserve" x="9000" y="2775" fill="#0000ff"  font-family="Times" font-style="normal" font-weight="normal" font-size="384" text-anchor="start">F</text>
+<!-- Text -->
+<text xml:space="preserve" x="9450" y="7800" fill="#0000ff"  font-family="Times" font-style="normal" font-weight="normal" font-size="264" text-anchor="start">H</text>
+<!-- Text -->
+<text xml:space="preserve" x="9525" y="7500" fill="#0000ff"  font-family="Times" font-style="normal" font-weight="normal" font-size="288" text-anchor="start">-</text>
+<!-- Text -->
+<text xml:space="preserve" x="7425" y="2025" fill="#ff0000"  font-family="Times" font-style="normal" font-weight="normal" font-size="288" text-anchor="start">A</text>
+<!-- Text -->
+<text xml:space="preserve" x="7275" y="1950" fill="#ff0000"  font-family="Times" font-style="normal" font-weight="normal" font-size="384" text-anchor="start">f</text>
+<!-- Text -->
+<text xml:space="preserve" x="8175" y="9300" fill="#ff0000"  font-family="Times" font-style="normal" font-weight="normal" font-size="384" text-anchor="start">f</text>
+<!-- Text -->
+<text xml:space="preserve" x="8325" y="9375" fill="#ff0000"  font-family="Times" font-style="normal" font-weight="normal" font-size="288" text-anchor="start">A</text>
+<!-- Text -->
+<text xml:space="preserve" x="8100" y="3750" fill="#000000"  font-family="Times" font-style="normal" font-weight="normal" font-size="288" text-anchor="start">PH</text>
+<!-- Text -->
+<text xml:space="preserve" x="7800" y="3675" fill="#000000"  font-family="Times" font-style="normal" font-weight="normal" font-size="384" text-anchor="start">F</text>
+<!-- Text -->
+<text xml:space="preserve" x="8250" y="4950" fill="#00008f"  font-family="Times" font-style="normal" font-weight="normal" font-size="288" text-anchor="start">P</text>
+<!-- Text -->
+<text xml:space="preserve" x="8175" y="6075" fill="#00008f"  font-family="Times" font-style="normal" font-weight="normal" font-size="288" text-anchor="start">P</text>
+<!-- Text -->
+<text xml:space="preserve" x="8250" y="5775" fill="#00008f"  font-family="Times" font-style="normal" font-weight="normal" font-size="288" text-anchor="start">-</text>
+<!-- Text -->
+<text xml:space="preserve" x="8325" y="6825" fill="#8f0000"  font-family="Times" font-style="normal" font-weight="normal" font-size="288" text-anchor="start">-</text>
+<!-- Text -->
+<text xml:space="preserve" x="6600" y="3900" fill="#8f0000"  font-family="Times" font-style="normal" font-weight="normal" font-size="384" text-anchor="start">F</text>
+</g>
+</svg>

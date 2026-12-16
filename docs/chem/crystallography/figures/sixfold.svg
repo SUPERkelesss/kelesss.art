@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 516" width="760" height="516" role="img">
+<title>NiAs 中以 Ni 和 As 为中心的配位多面体及其沿 c 轴的投影</title>
+<defs>
+  <pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+    <path d="M0 0V4" stroke="#986922" stroke-width="1.35"/>
+  </pattern>
+  <pattern id="fine" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-36)">
+    <path d="M0 0V5" stroke="#263b39" stroke-width=".95"/>
+  </pattern>
+</defs>
+<rect width="760" height="516" fill="#faf6eb"/>
+<g fill="none" stroke-linejoin="round" font-family="Baskerville, Baskerville Old Face, Georgia, Times New Roman, serif" text-anchor="middle">
+<path d="M380.00 32.00L380.00 488.00" stroke="#dac9a4" stroke-width="1" fill="none" />
+<path d="M96.01 178.50L193.00 240.00L289.99 178.50Z" stroke="#986922" stroke-width="1.65" fill="#f2e6ca" stroke-dasharray="5 5"/>
+<path d="M193.00 32.00L96.01 178.50" stroke="#263b39" stroke-width="1.55" fill="none" stroke-dasharray="5 5"/>
+<path d="M193.00 32.00L289.99 178.50" stroke="#263b39" stroke-width="1.55" fill="none" stroke-dasharray="5 5"/>
+<path d="M96.01 93.50L96.01 178.50" stroke="#263b39" stroke-width="1.55" fill="none" />
+<path d="M96.01 93.50L193.00 240.00" stroke="#263b39" stroke-width="1.55" fill="none" />
+<path d="M289.99 93.50L193.00 240.00" stroke="#263b39" stroke-width="1.55" fill="none" />
+<path d="M289.99 93.50L289.99 178.50" stroke="#263b39" stroke-width="1.55" fill="none" />
+<path d="M96.01 93.50L96.01 178.50L193.00 240.00Z" stroke="#986922" stroke-width="0.9" fill="url(#etch)" opacity=".58"/>
+<path d="M96.01 93.50L193.00 240.00L289.99 93.50Z" stroke="#263b39" stroke-width="1.6" fill="#e6e8db" opacity=".78"/>
+<path d="M289.99 93.50L193.00 240.00L289.99 178.50Z" stroke="#986922" stroke-width="0.9" fill="url(#etch)" opacity=".58"/>
+<path d="M193.00 32.00L96.01 93.50L289.99 93.50Z" stroke="#263b39" stroke-width="1.7" fill="url(#fine)" />
+<circle cx="193.00" cy="32.00" r="6" stroke="#263b39" stroke-width="2" fill="#faf6eb" />
+<circle cx="96.01" cy="93.50" r="6" stroke="#263b39" stroke-width="2" fill="#faf6eb" />
+<circle cx="289.99" cy="93.50" r="6" stroke="#263b39" stroke-width="2" fill="#faf6eb" />
+<circle cx="96.01" cy="178.50" r="6" stroke="#986922" stroke-width="2" fill="#faf6eb" />
+<circle cx="193.00" cy="240.00" r="6" stroke="#986922" stroke-width="2" fill="#faf6eb" />
+<circle cx="289.99" cy="178.50" r="6" stroke="#986922" stroke-width="2" fill="#faf6eb" />
+<circle cx="193.00" cy="136.00" r="8" stroke="#faf6eb" stroke-width="2" fill="#263b39" />
+<path d="M57.00 257.00L329.00 257.00" stroke="#dac9a4" stroke-width="1" fill="none" />
+<circle cx="193.00" cy="359.00" r="79" stroke="#dac9a4" stroke-width="1" fill="none" />
+<path d="M124.58 319.50L193.00 438.00L261.42 319.50Z" stroke="#986922" stroke-width="2.2" fill="none" stroke-dasharray="8 5"/>
+<circle cx="124.58" cy="319.50" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="124.58" cy="319.50" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="193.00" cy="438.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="193.00" cy="438.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="261.42" cy="319.50" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="261.42" cy="319.50" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<path d="M193.00 280.00L124.58 398.50L261.42 398.50Z" stroke="#263b39" stroke-width="2.2" fill="none" />
+<circle cx="193.00" cy="280.00" r="5.6" stroke="#faf6eb" stroke-width="1.3" fill="#263b39" />
+<circle cx="124.58" cy="398.50" r="5.6" stroke="#faf6eb" stroke-width="1.3" fill="#263b39" />
+<circle cx="261.42" cy="398.50" r="5.6" stroke="#faf6eb" stroke-width="1.3" fill="#263b39" />
+<circle cx="193.00" cy="359.00" r="7" stroke="#faf6eb" stroke-width="1.6" fill="#263b39" />
+<text x="193.00" y="491.00" fill="#263b39" font-size="29" font-style="normal">Ni</text>
+<path d="M567.00 158.00L470.01 219.50L663.99 219.50Z" stroke="#986922" stroke-width="1.65" fill="#f2e6ca" stroke-dasharray="5 5"/>
+<path d="M567.00 32.00L567.00 158.00" stroke="#263b39" stroke-width="1.55" fill="none" stroke-dasharray="5 5"/>
+<path d="M470.01 93.50L470.01 219.50" stroke="#263b39" stroke-width="1.55" fill="none" />
+<path d="M663.99 93.50L663.99 219.50" stroke="#263b39" stroke-width="1.55" fill="none" />
+<path d="M470.01 93.50L663.99 93.50L663.99 219.50L470.01 219.50Z" stroke="#263b39" stroke-width="1.5" fill="url(#fine)" opacity=".32"/>
+<path d="M567.00 32.00L470.01 93.50L663.99 93.50Z" stroke="#263b39" stroke-width="1.7" fill="url(#fine)" />
+<circle cx="567.00" cy="32.00" r="6" stroke="#263b39" stroke-width="2" fill="#faf6eb" />
+<circle cx="470.01" cy="93.50" r="6" stroke="#263b39" stroke-width="2" fill="#faf6eb" />
+<circle cx="663.99" cy="93.50" r="6" stroke="#263b39" stroke-width="2" fill="#faf6eb" />
+<circle cx="567.00" cy="158.00" r="6" stroke="#986922" stroke-width="2" fill="#faf6eb" />
+<circle cx="470.01" cy="219.50" r="6" stroke="#986922" stroke-width="2" fill="#faf6eb" />
+<circle cx="663.99" cy="219.50" r="6" stroke="#986922" stroke-width="2" fill="#faf6eb" />
+<circle cx="567.00" cy="136.00" r="8" stroke="#faf6eb" stroke-width="2" fill="#263b39" />
+<path d="M431.00 257.00L703.00 257.00" stroke="#dac9a4" stroke-width="1" fill="none" />
+<circle cx="567.00" cy="359.00" r="79" stroke="#dac9a4" stroke-width="1" fill="none" />
+<path d="M567.00 280.00L498.58 398.50L635.42 398.50Z" stroke="#986922" stroke-width="5" fill="none" stroke-dasharray="8 5"/>
+<circle cx="567.00" cy="280.00" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="567.00" cy="280.00" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="498.58" cy="398.50" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="498.58" cy="398.50" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<circle cx="635.42" cy="398.50" r="10" stroke="#986922" stroke-width="1.6" fill="#faf6eb" />
+<circle cx="635.42" cy="398.50" r="8" stroke="#986922" stroke-width="0" fill="url(#etch)" />
+<path d="M567.00 280.00L498.58 398.50L635.42 398.50Z" stroke="#263b39" stroke-width="2.2" fill="none" />
+<circle cx="567.00" cy="280.00" r="5.6" stroke="#faf6eb" stroke-width="1.3" fill="#263b39" />
+<circle cx="498.58" cy="398.50" r="5.6" stroke="#faf6eb" stroke-width="1.3" fill="#263b39" />
+<circle cx="635.42" cy="398.50" r="5.6" stroke="#faf6eb" stroke-width="1.3" fill="#263b39" />
+<circle cx="567.00" cy="359.00" r="7" stroke="#faf6eb" stroke-width="1.6" fill="#263b39" />
+<text x="567.00" y="491.00" fill="#263b39" font-size="29" font-style="normal">As</text>
+</g>
+</svg>

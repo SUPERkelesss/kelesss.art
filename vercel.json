@@ -1,6 +1,7 @@
 {
   "buildCommand": "bash build.sh",
   "redirects": [
+    { "source": "/chem/crystal-lecture/:path*", "destination": "/chem/crystallography/:path*", "permanent": true },
     { "source": "/chem/wall.html", "destination": "/wall.html", "permanent": true }
   ],
   "headers": [

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 12.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 51448)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1 Basic//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11-basic.dtd" [
+	<!ENTITY ns_svg "http://www.w3.org/2000/svg">
+	<!ENTITY ns_xlink "http://www.w3.org/1999/xlink">
+]>
+<svg  version="1.1" baseProfile="basic" xmlns="&ns_svg;" xmlns:xlink="&ns_xlink;" width="160.055" height="160.839"
+	 viewBox="0 0 160.055 160.839" overflow="visible" enable-background="new 0 0 160.055 160.839" xml:space="preserve">
+<g id="Layer_1">
+	<g id="Layer_1_1_">
+		<line fill="none" stroke="#000000" x1="79.566" y1="1.118" x2="79.566" y2="159.859"/>
+		<line fill="none" stroke="#000000" x1="0.196" y1="80.488" x2="158.936" y2="80.488"/>
+		<polyline fill="none" stroke="#000000" points="153.267,77.653 158.936,80.488 153.267,83.324 		"/>
+		<polyline fill="none" stroke="#000000" points="76.731,6.787 79.566,1.118 82.401,6.787 		"/>
+		<g>
+			<path fill="none" stroke="#000000" d="M0.197,137.193c0,0,76.536-27.855,85.04-30.951c11.341-4.127,11.341-60.819,22.68-64.946"
+				/>
+			<path fill="none" stroke="#000000" d="M158.936,22.724c0,0-76.536,27.857-85.04,30.952
+				c-11.338,4.127-11.338,60.819-22.677,64.946"/>
+			<path fill="none" stroke="#000000" d="M107.916,41.296c-16.985,6.18-17.012,30.387-28.351,39.192"/>
+		</g>
+	</g>
+	<text transform="matrix(1 0 0 1 85.3264 9.2495)" font-family="'ArialMT'" font-size="12">P</text>
+	<text transform="matrix(1 0 0 1 150.592 76.1089)" font-family="'ArialMT'" font-size="12">E</text>
+</g>
+<g id="Layer_2">
+	<polyline fill="none" stroke="#000000" points="87.573,64.024 91.255,60.538 91.836,65.575 	"/>
+	<polyline fill="none" stroke="#000000" points="67.568,110.31 72.606,110.891 69.12,114.573 	"/>
+	<polyline fill="none" stroke="#000000" points="92.065,49.499 87.028,48.919 90.514,45.237 	"/>
+</g>
+</svg>
